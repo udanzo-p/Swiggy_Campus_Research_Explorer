@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus Ecosystem Explorer</title>
+<meta name="claude:search" content="A ten-tab research explorer on Indian college campuses for a Swiggy campus case study. Readers move from India's higher-education numbers to a city, ten campus archetypes, the student lifecycle, behaviour, Swiggy's current campus offers and ten ranked unmet needs, and can change weights and sizing assumptions with sliders. Every figure carries an evidence tag and a numbered source. Styled as a field notebook with a sticky tab strip, heat grids and monospace figures; a campus market study or segmentation explorer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout idea: a field notebook. Sticky tab strip, one view at a time, the chain India > city > campus > student > behaviour > Swiggy as the spine, monospace for every figure, an evidence tag on every claim. */
+:root{
+  --bg:#eef1ee; --surface:#fbfcfb; --surface2:#f2f5f2; --ink:#14201c; --ink2:#44524d; --muted:#6c7a75; --line:#d3dbd6;
+  --accent:#d9480f; --accent-soft:#fff1e8; --accent-ink:#ffffff;
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --seq:#257de0;
+  --good:#00730f; --t-src:#0b5d7a; --t-der:#5b4bb7; --t-jdg:#8a5a00; --t-hyp:#a13030; --t-unv:#7a7a7a;
+  --font-d:"Archivo","Segoe UI",system-ui,sans-serif; --font-b:"Public Sans","Segoe UI",system-ui,sans-serif; --font-m:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1513; --surface:#151e1b; --surface2:#1b2622; --ink:#e6eeea; --ink2:#b3c1bb; --muted:#8a9892; --line:#2a3732;
+  --accent:#ff8a4c; --accent-soft:#2b1c12; --accent-ink:#1b0d04;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --seq:#338ced;
+  --good:#0aac23; --t-src:#7cc8e8; --t-der:#a99cf2; --t-jdg:#e0a23d; --t-hyp:#ef8a8a; --t-unv:#9a9a9a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1513; --surface:#151e1b; --surface2:#1b2622; --ink:#e6eeea; --ink2:#b3c1bb; --muted:#8a9892; --line:#2a3732;
+  --accent:#ff8a4c; --accent-soft:#2b1c12; --accent-ink:#1b0d04;
+  --s1:#338ced; --s2:#e76624; --s3:#00a888; --seq:#338ced;
+  --good:#0aac23; --t-src:#7cc8e8; --t-der:#a99cf2; --t-jdg:#e0a23d; --t-hyp:#ef8a8a; --t-unv:#9a9a9a; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-b);font-size:15px;line-height:1.55;padding:0 16px 64px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="bar-in">
+  <div class="brand"><i></i>Campus Ecosystem <small>Explorer</small></div>
+  <nav class="tabs" aria-label="Sections">
+    <a data-tab="answer" href="#answer">Answer</a>
+    <a data-tab="india" href="#india">India</a>
+    <a data-tab="city" href="#city">City</a>
+    <a data-tab="archetypes" href="#archetypes">Campus archetypes</a>
+    <a data-tab="lifecycle" href="#lifecycle">Student lifecycle</a>
+    <a data-tab="behaviour" href="#behaviour">Behaviour</a>
+    <a data-tab="swiggy-fit" href="#swiggy-fit">Swiggy fit</a>
+    <a data-tab="needs" href="#needs">Unmet needs</a>
+    <a data-tab="numbers" href="#numbers">Numbers</a>
+    <a data-tab="evidence" href="#evidence">Evidence</a>
+  </nav>
+</div></div>
+<main class="wrap" id="main">
+  <section class="view" id="v-answer"></section>
+  <section class="view" id="v-india" hidden></section>
+  <section class="view" id="v-city" hidden></section>
+  <section class="view" id="v-archetypes" hidden></section>
+  <section class="view" id="v-lifecycle" hidden></section>
+  <section class="view" id="v-behaviour" hidden></section>
+  <section class="view" id="v-swiggy-fit" hidden></section>
+  <section class="view" id="v-needs" hidden></section>
+  <section class="view" id="v-numbers" hidden></section>
+  <section class="view" id="v-evidence" hidden></section>
+</main>
+<footer class="wrap foot">Working document for the Swiggy Food for Thought 2.0 case study. Figures are from public sources as tagged; scores and sizing are the team's judgement until the campus survey replaces them. December 2026.</footer>
+<div id="tip" role="status"></div>
+<style>
+.wrap{max-width:1160px;margin:0 auto}
+a{color:var(--accent)}
+h1,h2,h3,h4{font-family:var(--font-d);line-height:1.14;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(27px,4.6vw,44px);font-weight:800;max-width:24ch}
+h2{font-size:clamp(21px,2.8vw,28px);font-weight:700}
+h3{font-size:16.5px;font-weight:700}
+h4{font-size:14px;font-weight:700}
+p{margin:0}
+.num,.mono{font-family:var(--font-m);font-variant-numeric:tabular-nums}
+.eyebrow{font-family:var(--font-m);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);margin:0 -16px;padding:0 16px}
+.bar-in{max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:10px 0}
+.brand{font-family:var(--font-d);font-weight:800;font-size:16.5px;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.brand i{width:11px;height:11px;border-radius:50% 50% 50% 0;background:var(--accent);transform:rotate(-45deg);display:inline-block}
+.brand small{font-family:var(--font-m);font-weight:500;font-size:11px;color:var(--muted)}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;min-width:0}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{padding:7px 9px;border-radius:6px;text-decoration:none;color:var(--ink2);font-size:13.5px;font-weight:500;white-space:nowrap}
+.tabs a:hover{background:var(--surface2)}
+.tabs a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.view{padding-top:28px;display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}
+.lead{max-width:68ch;color:var(--ink2);font-size:16px}
+.hero{display:grid;gap:16px}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-family:var(--font-m);font-size:12.5px}
+.chain a{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:4px 11px;text-decoration:none;color:var(--ink)}
+.chain a:hover{border-color:var(--accent)}
+.chain b{color:var(--muted);font-weight:400}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}
+.panel.hot{background:var(--accent-soft);border-color:var(--accent)}
+.grid{display:grid;gap:16px}
+.grid>*{min-width:0}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.sec-h{display:flex;flex-direction:column;gap:6px}
+.sec-h p{color:var(--ink2);max-width:74ch}
+.tag{font-family:var(--font-m);font-style:normal;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor;border-radius:4px;padding:0 4px;margin-left:5px;white-space:nowrap;vertical-align:1px}
+.tag.src{color:var(--t-src)}.tag.der{color:var(--t-der)}.tag.jdg{color:var(--t-jdg)}.tag.hyp{color:var(--t-hyp)}.tag.unv{color:var(--t-unv)}
+a.cite{font-family:var(--font-m);font-size:10.5px;text-decoration:none;vertical-align:super;line-height:0;margin-left:2px;color:var(--t-src)}
+a.cite:hover{text-decoration:underline}
+.kpi{display:flex;flex-direction:column;gap:5px;padding:16px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+.kpi .v{font-family:var(--font-d);font-weight:800;font-size:clamp(26px,3.8vw,38px);line-height:1}
+.kpi .v small{font-size:.42em;font-weight:600;color:var(--muted);margin-left:4px}
+.kpi .l{font-size:13px;color:var(--ink2)}
+.kpi.dark{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.kpi.dark .eyebrow,.kpi.dark .l,.kpi.dark .v small{color:var(--bg);opacity:.8}
+.kpi.dark .tag,.kpi.dark a.cite{color:var(--bg)}
+.finds{display:grid;counter-reset:f;border-top:1px solid var(--line);padding:0;margin:0}
+.finds li{list-style:none;display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:13px 0;border-bottom:1px solid var(--line)}
+.finds li::before{counter-increment:f;content:counter(f);font-family:var(--font-m);color:var(--muted);font-size:13px;padding-top:2px}
+ul.tight{margin:0;padding-left:18px;color:var(--ink2);font-size:13.5px;display:grid;gap:7px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:9px 11px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--font-m);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--surface2);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n{text-align:right;font-family:var(--font-m);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 13px var(--font-b);border:1px solid var(--line);background:var(--surface);color:var(--ink2);padding:6px 11px;border-radius:99px;cursor:pointer}
+.chip:hover{border-color:var(--ink2)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill{font:500 11px var(--font-m);padding:1px 8px;border-radius:99px;border:1px solid var(--line);color:var(--ink2);background:var(--surface2);white-space:nowrap}
+.pill.hi{color:var(--good);border-color:var(--good)}.pill.mid{color:var(--t-jdg);border-color:var(--t-jdg)}.pill.lo{color:var(--t-hyp);border-color:var(--t-hyp)}
+.note{font-size:13px;color:var(--ink2);border-left:3px solid var(--line);padding:2px 0 2px 12px;max-width:80ch}
+.note.warn{border-left-color:var(--t-hyp)}.note.good{border-left-color:var(--good)}
+.deck{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 16px;border-radius:10px;background:var(--surface2);border:1px dashed var(--line)}
+.deck p{font-size:14px;max-width:86ch}
+.btn{font:600 13px var(--font-b);border:1px solid var(--ink);background:transparent;color:var(--ink);padding:7px 13px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--surface)}
+@media (max-width:560px){.deck{grid-template-columns:1fr}}
+/* bars */
+.bars{display:grid;gap:9px}
+.br{display:grid;grid-template-columns:minmax(120px,210px) minmax(0,1fr) 92px;gap:10px;align-items:center;font-size:13px}
+.br .trk{height:16px;background:var(--surface2);border-radius:0 4px 4px 0}
+.br .trk i{display:block;height:100%;background:var(--seq);border-radius:0 4px 4px 0;min-width:2px}
+.br .val{font-family:var(--font-m);font-size:12.5px;text-align:right;white-space:nowrap}
+.br small{display:block;color:var(--muted);font-size:11.5px}
+@media (max-width:560px){.br{grid-template-columns:minmax(0,1fr) 84px}.br .trk{grid-column:1/-1;order:3}}
+.seg{display:flex;height:30px;gap:2px;border-radius:6px;overflow:hidden}
+.seg i{display:flex;align-items:center;justify-content:center;font:500 11.5px var(--font-m);color:#fff;font-style:normal;min-width:0;overflow:hidden;white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink2);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+/* matrix */
+.mxw{overflow-x:auto}
+.mx{display:grid;gap:3px;font-size:12.5px;min-width:640px}
+.mx .hh{font-family:var(--font-m);font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:6px 3px;text-align:center;display:flex;align-items:flex-end;justify-content:center}
+.mx .hr{font-weight:600;padding:7px 6px;display:flex;align-items:center;font-size:12.5px}
+.mx .mc{padding:8px 4px;border-radius:4px;text-align:center;font-family:var(--font-m);font-size:12px;cursor:default}
+.q0{background:var(--surface2);color:var(--muted)}
+.q1{background:color-mix(in srgb,var(--seq) 22%,var(--surface));color:var(--ink)}
+.q2{background:color-mix(in srgb,var(--seq) 52%,var(--surface));color:var(--ink)}
+.q3{background:var(--seq);color:#fff}
+.scale{display:flex;gap:10px;align-items:center;font-size:12px;color:var(--ink2);margin-top:10px;flex-wrap:wrap}
+.scale span{display:inline-flex;align-items:center;gap:5px}
+.scale i{width:14px;height:14px;border-radius:3px;display:inline-block}
+/* cards */
+.card{display:grid;gap:10px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;min-width:0}
+.card h3{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kv{display:grid;grid-template-columns:128px minmax(0,1fr);gap:6px 12px;font-size:13.5px;margin:0}
+.kv dt{font-family:var(--font-m);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding-top:3px}
+.kv dd{margin:0}
+@media (max-width:560px){.kv{grid-template-columns:1fr;gap:2px 0}.kv dd{margin-bottom:6px}}
+.rk{font-family:var(--font-d);font-weight:800;font-size:22px;color:var(--muted);line-height:1}
+.need{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.need.top{border-left:4px solid var(--accent)}
+.score{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--font-m);font-size:12px;color:var(--ink2)}
+.score .b{flex:0 1 220px;min-width:110px;height:8px;border-radius:4px;background:var(--surface2);overflow:hidden}
+.score .b i{display:block;height:100%;background:var(--seq)}
+.mini{display:flex;gap:5px;flex-wrap:wrap}
+.mini span{border:1px solid var(--line);border-radius:4px;padding:0 6px}
+@media (max-width:560px){.need{grid-template-columns:1fr}}
+.sl{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,170px) 78px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.sl output{font-family:var(--font-m);font-size:12.5px;text-align:right}
+.sl input[type=range]{width:100%;accent-color:var(--accent)}
+@media (max-width:560px){.sl{grid-template-columns:minmax(0,1fr) 78px}.sl input{grid-column:1/-1;order:3}}
+/* lifecycle */
+.stages{display:grid;gap:12px}
+.stage{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;padding:16px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.stage .when{font-family:var(--font-m);font-size:11.5px;color:var(--muted)}
+.stage .when b{display:block;font-family:var(--font-d);font-size:18px;color:var(--ink);font-weight:800;line-height:1.15;margin-bottom:4px}
+@media (max-width:620px){.stage{grid-template-columns:1fr;gap:8px}}
+.clock{position:relative;min-width:680px}
+.clock .row{display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:5px;font-size:12.5px}
+.clock .lane{position:relative;height:24px;background:var(--surface2);border-radius:4px}
+.clock .lane i{position:absolute;top:0;bottom:0;border-radius:4px;font:500 10.5px var(--font-m);font-style:normal;color:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}
+.clock .ax{position:relative;height:16px;font:10.5px var(--font-m);color:var(--muted)}
+.clock .ax span{position:absolute;transform:translateX(-50%)}
+.band{display:grid;gap:10px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.band h3 small{font-family:var(--font-m);font-weight:500;font-size:11px;color:var(--muted);margin-left:6px}
+.camp{padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--surface2);font-size:13px}
+.camp b{display:block;font-size:13.5px}
+#tip{position:fixed;z-index:60;pointer-events:none;background:var(--ink);color:var(--bg);font:12.5px/1.4 var(--font-b);padding:7px 10px;border-radius:6px;max-width:300px;opacity:0;transition:opacity .08s}
+.foot{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+#reg{padding-left:22px;font-size:13px;display:grid;gap:6px;margin:0}
+#reg li{padding:2px 4px;border-radius:4px}
+#reg .t{font-family:var(--font-m);font-size:11px;color:var(--muted)}
+@media print{.bar,#tip,.btn{display:none!important}.view[hidden]{display:grid!important}.view{break-before:page}}
+</style>
+<script>
+{
+// [key, title, url, tier]  Tier 1 = government, regulator, company release, peer-reviewed. Tier 2 = established press, consulting. Tier 3 = listings, campus media, blogs.
+const SRC = [
+ ["aishe_dh","Deccan Herald: AISHE 2023-24, seven in ten colleges privately managed","https://www.deccanherald.com/education/seven-out-of-10-colleges-in-india-are-privately-managed-art-remains-most-popular-stream-aishe-report-4067474",2],
+ ["aishe_c360","Careers360: AISHE 2023-24, enrolment 4.50 crore, GER 30","https://news.careers360.com/aishe-2023-24-higher-education-enrolment-reaches-4-50-crore-female-enrolment-rises-42-percentage-since-2014-15",2],
+ ["aishe_fpj","Free Press Journal: AISHE 2023-24 profile of students and teachers","https://www.freepressjournal.in/analysis/aishe-report-2023-24-profile-of-students-and-teachers-in-higher-education",2],
+ ["aishe_1920","Careers360: AISHE 2019-20, distance enrolment 11.1%","https://news.careers360.com/enrolment-ratio-in-higher-education-grows-271-aishe-2019-20-report/amp",2],
+ ["aishe_2021","Careers360: AISHE 2020-21, rural share of colleges","https://news.careers360.com/student-enrollment-in-higher-education-crosses-4-crore-aishe-report-2020-2021/amp",2],
+ ["aishe_1718","Ministry of Education: AISHE 2017-18 report, size of colleges","https://education.gov.in/sites/upload_files/mhrd/files/statistics-new/AISHE2017-18.pdf",1],
+ ["ugc_c360","Careers360: universities by type from UGC data","https://news.careers360.com/private-university-india-growth-480-pc-surge-15-yrs-ugc-aishe-data-gujarat-lead-deakin-wollongong-anant-shiv-nadar-srm-vit-woxsen",2],
+ ["pib_inst","PIB factsheet, June 2025: IITs 23, IIMs 21, AIIMS 20","https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/jun/doc2025621574801.pdf",1],
+ ["rs_pq","Rajya Sabha question 996, Dec 2024: NITs, IIITs, central universities","https://rsdebate.nic.in/bitstream/123456789/754387/1/PQ_266_04122024_U996_p189_p190.pdf",1],
+ ["sbi","SBI Research, Sept 2026: State of Higher Education in India","https://sbi.bank.in/documents/13958/14472/30092026_State+of+Higher+Education+in+India_SBI+Research.pdf/56de4a32-7794-fd6e-0394-209ab1e37e8a?t=1790750086470",2],
+ ["nmc","Medical Dialogues: 1,40,664 MBBS seats across 839 colleges for 2026-27","https://medicaldialogues.in/amp/news/education/140664-mbbs-seats-across-839-medical-colleges-for-2026-27-127028-renewed-13636-increased-nmc-updates-seat-matrix-179737",2],
+ ["cw","Cushman & Wakefield and SAPFI, 2020: student housing universe in India","https://www.cushmanwakefield.com/en/india/news/2020/01/the-next-big-thing-in-indian-realty-professionally-managed-student-accommodation",2],
+ ["nl_du","Newslaundry, Sept 2026: Delhi's student housing crisis","https://www.newslaundry.com/amp/story/2026%2F09%2F09%2Fno-hostels-no-enforcement-decoding-delhis-student-housing-crisis",2],
+ ["jll","Entrepreneur India citing JLL: hostels miss 30 to 60% of demand","https://india.entrepreneur.com/?p=51441",3],
+ ["iitb","Insight, IIT Bombay student media: campus security rules for deliveries","https://insightiitb.org/iitb-campus-security-autos-deliveries-student-2025/",3],
+ ["iitr","Watch Out, IIT Roorkee student media, 2019: delivery entry restricted","https://watchout.iitr.ac.in/2019/06/online-food",3],
+ ["iiitd","IIIT Delhi: visitors policy for food delivery","https://www.icb12.iiitd.ac.in/facilities/fms",1],
+ ["jamia","Newslaundry, 2018: Jamia relaxes hostel curfew after food-delivery protest","https://www.newslaundry.com/amp/story/2018%2F03%2F21%2Fjamia-protesting-women-relaxes-hostel-curfew",2],
+ ["du_curfew","Millennium Post, 2017: varying hostel curfews at Delhi University","https://www.pressreader.com/india/millennium-post/20170227/281616715146096",2],
+ ["iggmch","Careers360, Oct 2025: Nagpur medical college bars delivery agents from hostels","https://news.careers360.com/nagpur-medical-college-bans-entry-food-delivery-agents-inside-hostel-buildings-amid-rising-rape-cases-rg-kar-durgapur-assault-report/amp",2],
+ ["sw_rewards","Inc42, May 2025: Swiggy pilots Student Rewards in 200+ cities","https://inc42.com/buzz/swiggy-piloting-student-rewards-initiative-in-200-cities",2],
+ ["sw_rewards_pr","Swiggy release, Aug 2025: Student Rewards crosses 3 lakh enrolments","https://www.prnewswire.com/in/news-releases/swiggys-students-rewards-program-crosses-3-lakh-enrollments-signing-up-now-made-easier-with-valid-physical-college-id-302530176.html",1],
+ ["sw_streaks","Swiggy release, Sept 2025: Campus Streaks expands","https://www.prnewswire.com/in/news-releases/swiggy-expands-campus-streaks-a-new-initiative-that-provides-a-fun-way-for-college-students-to-order-and-win-together-302545065.html",1],
+ ["sw_eatright","Business Standard, Nov 2026: EatRight orders jump on campuses","https://www.business-standard.com/companies/news/swiggy-eatright-college-students-healthy-food-orders-2026-126111300854_1.html",2],
+ ["sw_eatright_pr","Swiggy release, Jan 2026: 1 in 9 orders is an EatRight order","https://www.swiggy.com/corporate/press-release/1-in-9-orders-on-swiggy-now-an-eatright-order-as-healthy-eating-becomes-increasingly-mainstream/",1],
+ ["sw_hp","Business Today, Oct 2025: High Protein category in 160+ cities","https://www.businesstoday.in/amp/latest/trends/story/high-protein-meals-go-mainstream-as-this-food-delivery-platform-expand-healthy-options-496735-2025-10-03",2],
+ ["sw_hie","Swiggy and Kearney: How India Eats 2025","https://www.swiggy.com/corporate/press-release/a-us-125-bn-food-services-market-by-2030-with-the-organized-segment-growing-at-2x-of-the-unorganized-segment-swiggys-how-india-eats-2025-edition-in-partnership-with-kearney/",1],
+ ["sw_late","The Logical Indian: Swiggy Late Night Eats","https://thelogicalindian.com/why-swiggy-suddenly-thinks-midnight-could-become-indias-next-biggest-food-delivery-opportunity/",3],
+ ["sw_toing","Swiggy release: Toing launched in Delhi NCR","https://www.swiggy.com/corporate/?p=16832",1],
+ ["sw_toing_inc","Inc42, Sept 2025: Swiggy debuts Toing for affordable meals","https://inc42.com/buzz/swiggy-launches-new-app-toing-to-offer-economical-meal-delivery-services/",2],
+ ["sw_99","Business Today, Aug 2026: 99 Store expands to 500+ cities","https://www.businesstoday.in/india/story/swiggy-99-store-expands-to-500-cities-what-consumers-can-order-for-rs49-rs99-549044-2026-08-14",2],
+ ["sw_bolt","Inc42: Bolt is 10% of orders and lifts retention","https://inc42.com/buzz/bolt-boosting-swiggys-customer-retention-food-delivery-biz-ceo",2],
+ ["sw_q2","Inc42, Oct 2026: Swiggy Q2 FY27 results","https://inc42.com/buzz/swiggy-q2-loss-narrows-16-yoy-to-%e2%82%b9922-cr-revenue-jumps-36/",2],
+ ["sw_q2_open","Open, Oct 2026: Swiggy Q2 analysis","https://openthemagazine.com/business/swiggy-q2-analysis-have-instamarts-losses-finally-peaked",2],
+ ["sw_multi","Inc42: over 35% of Swiggy users use multiple services; Snacc and Pyng shut","https://inc42.com/buzz/over-35-of-swiggy-users-try-multiple-services-but-order-frequency-slips/",2],
+ ["sw_cmd","Swiggy release: Capital Markets Day 2026, FY31 vision","https://www.swiggy.com/corporate/press-release/swiggy-eyes-%e2%82%b910000-cr-adj-ebitda-by-fy31-backed-by-affordability-in-food-and-differentiated-instamart-strategy/",1],
+ ["sw_corp","Inc42, May 2025: Swiggy Corporate Rewards programme","https://inc42.com/buzz/after-students-swiggy-targets-professionals-with-corporate-rewards-programme",2],
+ ["zom","Student benefits guide on Scribd: no formal Zomato student programme","https://www.scribd.com/document/1020597480/The-Ultimate-Benefits-Guide-for-IIT-Kharagpur-Final-Year-Students",3],
+ ["grubhub","Restaurant Dive: Grubhub campus programme at 360+ universities","https://www.restaurantdive.com/news/grubhub-expands-campus-dining-program-60-more-colleges/724855/",2],
+ ["dd_grub","Chain Store Age: DoorDash buys Grubhub Campus Dining","https://chainstoreage.com/doordash-acquires-grubhub-campus-business-425m-total-wonder-investment",2],
+ ["eleme","South China Morning Post: Ele.me began in a university dormitory","https://www.scmp.com/news/china/money-wealth/article/1850861/students-lazy-lunch-provides-food-thought-and-fires-chinas",2],
+ ["eleme_canteen","The Nanjinger: Ele.me canteen delivery for universities","https://thenanjinger.com/news/national-news/canteen-delivery-for-hungry-nanjing-uni-students-from-september/",3],
+ ["st_gnoida","Springer, 2025: online food ordering among medical students, Greater Noida (n=303)","https://link.springer.com/article/10.1186/s41110-025-00411-w",1],
+ ["st_delhi","PMC: online food delivery among medical and dental interns, Delhi (n=384)","https://pmc.ncbi.nlm.nih.gov/articles/PMC8430309/",1],
+ ["st_mess","IRJMETS: influence of mess menu on hostel students, Pune","https://www.irjmets.com/upload_newfiles/irjmets71000053484/paper_file/irjmets71000053484.pdf",3],
+ ["st_hyd","The South First: Hyderabad college students and junk food","https://thesouthfirst.com/news/in-hyderabad-college-students-consume-junk-food-thrice-a-week-fully-aware-of-the-risks",2],
+ ["st_patna","ResearchGate: quick commerce and youth spending in Patna","https://www.researchgate.net/publication/404773056_Impact_of_Quick_Commerce_Platform_on_the_Spending_Patterns_of_Youth_in_Patna",3],
+ ["qc_pune","Quick Commerce Map: Pune report 2026","https://quickcommercemap.com/reports/pune-quick-commerce-2026",3],
+ ["udf","Medical Dialogues and UDF survey, 2025: duty hours of interns and PG students (n=1,031)","https://medicaldialogues.in/news/health/doctors/86-percent-medicos-suffer-mental-health-strain-due-to-exhaustive-duty-hours-udf-medical-dialogues-survey-147068",2],
+ ["kota","Free Press Journal: Kota student numbers and hostels","https://www.freepressjournal.in/education/empty-rooms-no-students-is-kotas-coaching-hub-turning-into-a-ghost-town",2],
+ ["kota26","ThePrint, March 2026: Kota admissions rise 20 to 30%","https://theprint.in/india/kota-coaching-hub-sees-revival-admissions-rise-20-30-after-slump/2890969",2],
+ ["lpu","Chronicle of Higher Education: Lovely Professional University campus","https://www.chronicle.com/article/Indian-Students-Crowd-a/135840/",2],
+ ["vnit","Careers360: VNIT Nagpur profile","https://www.careers360.com/university/visvesvaraya-national-institute-of-technology-nagpur",3],
+ ["vnit_h","CollegeDekho: VNIT campus and hostels","https://www.collegedekho.com/colleges/campus-vnit",3],
+ ["iimn","MSM Unify: how to reach IIM Nagpur","https://www.msmunify.com/in/college/iim-nagpur/how-to-reach",3],
+ ["iimn2","Admission Guardian: IIM Nagpur review","https://admissionguardian.com/college/indian-institute-of-management-iimn-19739",3],
+ ["iiitn","GetMyUni: IIIT Nagpur profile","https://getmyuni.com/college/indian-institute-of-information-technology-iiit-nagpur",3],
+ ["aiimsn","Collegedunia: AIIMS Nagpur profile","https://s4.collegedunia.com/university/59702-all-india-institute-of-medical-sciences-aiims-nagpur",3],
+ ["ngp_list","eChai: campuses in Nagpur by locality","https://echai.ventures/grid/nagpur/campuses",3],
+ ["ngp_count","CollegeDekho: colleges in Nagpur","https://www.collegedekho.com/ug_foundation-colleges-in-nagpur/?page=2",3],
+ ["bcg","Statista on BCG and Snapchat: Gen Z spending in India","https://statista.com/chart/33307/gen-z-consumption-spending-and-total-consumption-spending-in-india",2],
+ ["own","Our campus survey and gate observation (planned, 150+ responses)","",0]
+];
+const FINDS = [
+ `<b>The campus everyone pictures is a sliver of the market.</b> India has 4.50 crore students in higher education across 1,289 universities and 48,246 colleges {src}[[aishe_c360,aishe_dh]]. IITs and NITs together hold about 2.44 lakh of them {src}[[sbi]], roughly half a percent {der}. Private unaided colleges are 70% of institutions and enrol half of all college students {src}[[aishe_dh,aishe_fpj]].`,
+ `<b>Where a student sleeps matters more than what they study.</b> About 24% of students had moved city to study and on-campus hostels had room for 67 lakh, 60% of it used, in 2018-19 {src}[[cw]]. Delhi University has 4,577 hostel beds for 1.14 lakh undergraduates {src}[[nl_du]]. The result is three customers on one campus: the hosteller behind a gate, the migrant in a PG outside it, and the day scholar who goes home.`,
+ `<b>The gate is the real delivery address.</b> IIT Bombay lets delivery agents in only between 6 AM and 11 PM and sends later orders to the gate {src}[[iitb]]. IIIT Delhi hands food over at reception {src}[[iiitd]]. A Nagpur medical college stops agents at the guard post {src}[[iggmch]]. Each campus, and often each hostel, has its own rule and the app knows none of them.`,
+ `<b>Student demand peaks when campus supply is shut.</b> Orders after 11 PM are growing about three times as fast as dinner {src}[[sw_hie]]. Mess dinner typically closes around 9.30 PM and many gates close to riders by 11 PM {jdg}. The hours between are the largest unserved window in the student day.`,
+ `<b>Students already order together, and Swiggy has proof.</b> Campus Streaks sets a 24-hour order target for a whole campus twice a week and runs on 4,800+ campuses in 310 cities, 2,800 of them outside metros {src}[[sw_streaks]]. Collective mechanics work. What is missing is collective delivery: one rider trip for a hostel wing.`,
+ `<b>Swiggy's student offer is a discount, not a campus product.</b> Student Rewards reached 3 lakh students on 3,500 campuses in three months with Swiggy One Lite at ₹1 for three months {src}[[sw_rewards_pr]]. It is the same for an IIT hosteller, a medical intern and a day scholar, and it does nothing about gates, cut-offs, mess timings or the outskirts.`,
+ `<b>Health is a student trend with data behind it.</b> EatRight orders from college students grew over 40% in a year and one in three student orders is an EatRight dish {src}[[sw_eatright]]. This is the best-evidenced consumer hook to sit on top of a delivery fix.`,
+ `<b>The need changes over a degree, and across the year.</b> A fresher, a third-year intern in another city and a final-year student in placement season want different things; a residential campus empties in May and December while a medical college never does {jdg}. The Student lifecycle tab maps this.`
+];
+
+const ARCH = [
+ {k:"nat",n:"Residential national institute",ex:"IITs, NITs, IIITs, IISERs, residential central universities",
+  size:"4,000 to 15,000 students; 200 to 2,000 acres",res:"Nearly all in hostels",loc:"Older ones inside the city, newer ones outside it",
+  gate:"Main-gate entry, night cut-off for riders, hostel-wise rules",food:"Hostel mess per hostel, night canteen, a few franchise outlets",
+  near:"Good for old campuses (a market grows at the gate), thin for new ones",acc:"Long walk from room to gate; riders often stop at gate",
+  hot:"Main gate, night canteen, hostel common rooms, library, sports complex",
+  beh:"Late nights, wing-level group orders, strong club and fest calendar, heavy Instamart use",
+  need:"Gate handoff and the after-mess gap",ev:`VNIT Nagpur: 4,321 students on 215 acres, 49% from outside the state {src}[[vnit]]. IIT Bombay rider window 6 AM to 11 PM {src}[[iitb]]. IIT Bombay, IIT BHU and BITS Goa are among campuses earning ₹1.5 lakh+ a month in Streaks cashback {src}[[sw_streaks]].`,
+  s:[3,2,1,3,2,2,3,3],b:[3,3,2,3,2,3,2,3,3,2]},
+ {k:"bsch",n:"Residential business school",ex:"IIMs, ISB, XLRI, SPJIMR, IIFT",
+  size:"500 to 1,500 students; compact campus",res:"Fully residential",loc:"Mixed; new IIMs sit well outside the city",
+  gate:"Usually relaxed for adults, but riders stop at gate or hostel block",food:"One mess, a canteen or two",
+  near:"Thin for new IIMs",acc:"Short internal distances; outskirts location is the issue",
+  hot:"Mess, night canteen, syndicate rooms",
+  beh:"Classes and group work run past midnight, highest spend per student, strong dine-out and health interest",
+  need:"Reliable late-night supply and group meals for study teams",ev:`IIM Nagpur is a fully residential 132-acre campus about 15 km from Sitabuldi {src}[[iimn]]. Management campuses lead on EatRight share {src}[[sw_eatright]]. IIM Ahmedabad and SPJIMR hit Streaks targets consistently {src}[[sw_streaks]].`,
+  s:[3,1,2,2,1,1,2,3],b:[3,3,1,2,3,2,3,2,3,3]},
+ {k:"med",n:"Medical campus with a teaching hospital",ex:"AIIMS, government medical colleges, private medical colleges",
+  size:"100 to 250 MBBS seats a year plus interns and residents",res:"Most UG and PG students in hostels near the hospital",loc:"Old colleges in the city core, new AIIMS on the edge",
+  gate:"Hospital security; agents barred from hostel buildings in places",food:"Mess with fixed hours, hospital canteen",
+  near:"Dense around old city hospitals",acc:"Student is often in a ward, not a room; cannot leave to collect",
+  hot:"Hostel gate, hospital canteen, duty rooms",
+  beh:"Meals at odd hours, year-round presence, solo orders during duty, high frequency",
+  need:"Food that reaches a duty location at an unpredictable time",ev:`62% of interns and PG students report 72+ hour weeks {src}[[udf]]. At a private university, 60.1% of medical students ordered online three or more times a week {src}[[st_gnoida]]. IGGMCH Nagpur limits agents to the guard post {src}[[iggmch]]. India has 839 medical colleges with 1,40,664 MBBS seats {src}[[nmc]].`,
+  s:[2,1,1,2,1,2,2,3],b:[3,2,2,3,2,1,2,2,2,3]},
+ {k:"town",n:"Private university township",ex:"LPU, VIT, MAHE Manipal, SRM, KIIT, Amity, Chandigarh University",
+  size:"20,000 to 40,000+ students on one campus",res:"Large hostel blocks plus PGs outside",loc:"Often on a highway or in a university town",
+  gate:"Strict: outpass systems, fixed in-times, outside food rules vary",food:"Many food courts and franchise outlets inside",
+  near:"A student economy forms outside the gate",acc:"Huge campus; gate to hostel can be over a kilometre",
+  hot:"Food courts, main gate, hostel blocks",
+  beh:"Scale makes every pattern large: fests, group orders, quick-commerce baskets",
+  need:"Rule-aware ordering at scale; batching by hostel block",ev:`LPU is described as arguably India's largest single campus, with a mall and restaurants inside {src}[[lpu]]. Over a third of Student Rewards sign-ups came from towns such as Manipal, Patiala and Dehradun {src}[[sw_rewards_pr]]. VIT Vellore tops snack orders; KIIT tops burgers {src}[[sw_rewards_pr]].`,
+  s:[2,3,2,3,3,1,3,2],b:[2,3,2,2,2,3,2,3,3,1]},
+ {k:"out",n:"New campus on the outskirts",ex:"New IIMs, IIITs, NLUs and AIIMS on highway or SEZ land",
+  size:"300 to 2,000 students",res:"Fully residential by necessity",loc:"12 to 30 km from the city's food markets",
+  gate:"Moderate, but distance does the restricting",food:"One mess, one canteen",
+  near:"Almost none within normal delivery radius",acc:"Few restaurants serviceable; long delivery times and fees",
+  hot:"Mess, canteen, the one dhaba on the highway",
+  beh:"Planned group orders, weekend trips to the city, stocking up through Instamart where it reaches",
+  need:"Supply: scheduled batch runs from the city",ev:`IIIT Nagpur sits at Waranga near Butibori and is reached by bus and e-rickshaw {src}[[iiitn]]. 61.4% of colleges were in rural areas in 2020-21 {src}[[aishe_2021]].`,
+  s:[3,1,3,2,1,0,3,2],b:[3,3,2,3,1,2,1,3,3,2]},
+ {k:"city",n:"City-centre day college",ex:"Delhi University colleges, Hislop College, St. Xavier's, small urban arts, science and commerce colleges",
+  size:"1,000 to 5,000 students",res:"Mostly day scholars; migrants live in PGs nearby",loc:"City core",
+  gate:"Open campus in the day; curfews apply in women's hostels and PGs",food:"A canteen; street food at the gate",
+  near:"Very dense",acc:"Easy; the PG or rented flat is the address",
+  hot:"Canteen, the lane outside, nearby cafes",
+  beh:"Eating out beats ordering in; delivery happens at the PG in the evening; highly price sensitive",
+  need:"Dineout and affordability, not delivery mechanics",ev:`DU hostels house a small fraction of students {src}[[nl_du]]. Curfews across DU hostels ranged from 6.30 PM to 9 PM in 2017, which made night delivery hard {src}[[du_curfew]]. Gen Z is growing three times faster than other cohorts in dining out {src}[[sw_hie]].`,
+  s:[0,2,0,1,1,3,1,1],b:[1,2,3,0,1,2,3,1,2,1]},
+ {k:"aff",n:"Affiliated private college on the city edge",ex:"Private engineering, management and pharmacy colleges affiliated to a state university",
+  size:"1,000 to 4,000 students",res:"Small hostels; most commute by college bus",loc:"City edge, industrial or highway belt",
+  gate:"Light",food:"One canteen",
+  near:"Sparse near college; students eat near home or PG",acc:"Easy but demand is thin during the day",
+  hot:"Canteen, bus bay",
+  beh:"Short days on campus, low spend, discount driven",
+  need:"Cheap lunch during college hours",ev:`This is the largest group by count: private unaided colleges are 70% of institutions {src}[[aishe_dh]], and only 3.6% of colleges had more than 3,000 students in 2017-18 {src}[[aishe_1718]].`,
+  s:[1,2,2,1,1,1,1,1],b:[1,2,3,1,1,2,2,1,2,1]},
+ {k:"studio",n:"Law, architecture and design school",ex:"NLUs, NID, NIFT, SPA, architecture colleges",
+  size:"300 to 1,500 students",res:"NLUs residential; design schools mixed",loc:"Mixed",
+  gate:"Moderate",food:"One mess or canteen",
+  near:"Depends on location",acc:"Students work in studios, moot rooms and labs, not hostel rooms",
+  hot:"Studio, library, moot court room",
+  beh:"All-night work before submissions, juries and moots; five-year programmes; internships every break",
+  need:"Deadline-night food and deliveries to the studio",ev:`NIFT Chennai, NIFT Patna and NIFT Bangalore were among campuses with sixfold growth in EatRight orders {src}[[sw_eatright]]. Work patterns here are our reading and need the survey {hyp}.`,
+  s:[2,1,1,2,1,2,2,3],b:[3,2,2,2,1,2,2,2,2,3]},
+ {k:"state",n:"Large state or affiliating university campus",ex:"Osmania University, RTM Nagpur University, Savitribai Phule Pune University, Gujarat University",
+  size:"Thousands on the main campus, lakhs across affiliated colleges",res:"PG and research hostels; undergraduates mostly commute",loc:"In the city, large green campus",
+  gate:"Open",food:"Department canteens, hostel messes",
+  near:"Good",acc:"Easy",
+  hot:"Department canteens, library, hostels",
+  beh:"Low budgets, mess-dependent hostellers, exam-season spikes",
+  need:"Affordable meals for hostellers on small stipends",ev:`Government colleges enrol 28.6% of college students {src}[[aishe_fpj]]. Osmania University and University of Hyderabad top biryani orders in Swiggy's college rankings {src}[[sw_rewards_pr]].`,
+  s:[1,3,1,1,2,2,1,1],b:[1,2,3,2,1,2,2,1,2,1]},
+ {k:"coach",n:"Coaching and PG hub (adjacent market)",ex:"Kota, Mukherjee Nagar and Old Rajinder Nagar in Delhi, Ameerpet in Hyderabad",
+  size:"Kota alone: about 1 lakh students in 2024, down from 2 to 2.5 lakh",res:"Private hostels and PGs",loc:"Dense urban cluster",
+  gate:"Hostel curfews set by owners",food:"Tiffin services and messes",
+  near:"Very dense",acc:"Easy",
+  hot:"Mess lanes, tea stalls, libraries",
+  beh:"Mess-substitution every day, tight budgets, solo meals, long study hours",
+  need:"A cheap daily meal plan",ev:`Kota had nearly 4,000 hostels and 40,000 PG rooms serving aspirants {src}[[kota]]; admissions for 2026-27 are up 20 to 30% {src}[[kota26]]. These are not college students, so this sits outside the brief and is listed for completeness {jdg}.`,
+  s:[3,3,0,2,1,3,1,2],b:[2,1,3,3,1,0,1,3,1,2]}
+];
+const SDIM = [["Residential share","How much of the student body lives on campus"],["Scale","Students on one campus"],["Distance from city food","How far the nearest dense restaurant market is"],["Gate restriction","Entry rules, curfews, rider cut-offs"],["Food inside campus","Choice of mess, canteens and outlets inside"],["Restaurants nearby","Density within normal delivery radius"],["Delivery friction","Effort for rider and student to complete a handoff"],["Night activity","How much of campus is awake after 11 PM"]];
+const BDIM = [["Late-night demand","Orders wanted after mess dinner closes"],["Group ordering","Orders placed by a wing, squad or team"],["Price sensitivity","How strongly price decides the order"],["Mess substitution","Ordering to replace or skip a mess meal"],["Fitness and protein","Gym, sports and nutrition-led choices"],["Fest and event spikes","Demand tied to fests, club events, celebrations"],["Dining out","Going to a restaurant as a group"],["Quick-commerce needs","Snacks, staples and essentials to the room"],["Peer discovery","Choice driven by batchmates and hostel groups"],["Irregular schedule","Meals at unpredictable times"]];
+const TYPEMAP = [
+ ["IITs, NITs, IIMs, central institutions","nat, bsch, out","Split by age of campus: old ones are in the city, new ones are outskirts cases"],
+ ["State government colleges","state, city","Low fee, low spend, mostly commuters"],
+ ["Semi-government and aided colleges","city, state","20.7% of college enrolment {src}[[aishe_fpj]]; behave like city day colleges"],
+ ["Private universities (Amity, Manipal type)","town","The scale case"],
+ ["Deemed universities","town, med","128 deemed universities {src}[[ugc_c360]]; many are medical-led (MAHE, DY Patil)"],
+ ["Engineering and technology campuses","nat, aff, town","Engineering is 43.9 lakh undergraduates {src}[[aishe_dh]]; most are in affiliated colleges, not IITs"],
+ ["Medical and MBBS campuses","med","Different clock from every other campus"],
+ ["Law campuses","studio","NLUs are residential and often on the outskirts"],
+ ["Architecture and design campuses","studio","Studio culture drives all-night work"],
+ ["Management colleges","bsch, aff","Residential B-schools and commuter MBA colleges are opposite cases"],
+ ["Arts and science colleges","city, state","The largest discipline: 1.1 crore arts undergraduates {src}[[aishe_dh]]"],
+ ["Large multi-disciplinary universities","state, town","Public ones are open campuses; private ones are gated townships"],
+ ["Smaller urban colleges","city","Dineout and PG delivery"],
+ ["Outskirts and residential campuses","out, nat","The supply-gap case"]
+];
+
+const NAGPUR = [
+ {band:"In the city",sub:"dense restaurant supply within reach",c:[
+  ["VNIT (NIT)","South Ambazari Road. 4,321 students, 215 acres, 11 hostels {src}[[vnit,vnit_h]]","nat"],
+  ["Government Medical College","Ajni area {src}[[ngp_list]]. Teaching hospital on site","med"],
+  ["IGGMCH (Mayo)","Central Nagpur. Delivery agents stopped at the hostel guard post since October 2025 {src}[[iggmch]]","med"],
+  ["Hislop College","Civil Lines {src}[[ngp_list]]. Arts, science and commerce day college","city"],
+  ["RTM Nagpur University","Departments and hostels across the city {unv}","state"]]},
+ {band:"City edge",sub:"some supply, longer delivery times",c:[
+  ["Symbiosis Nagpur","Eastern edge of the city {src}[[ngp_list]]. Private residential campus","town"],
+  ["Private engineering ring","Hingna and Katol Road belts: bus-commute colleges with small hostels {unv}","aff"]]},
+ {band:"Outskirts",sub:"supply desert",c:[
+  ["IIM Nagpur","MIHAN. 132 acres, fully residential, about 15 km from Sitabuldi {src}[[iimn]]; a 30 to 40 minute drive from the city {src}[[iimn2]]","bsch"],
+  ["AIIMS Nagpur","MIHAN SEZ, 150 acres {src}[[aiimsn]]","med"],
+  ["IIIT Nagpur","Waranga, near Butibori. 100 acres; reached by bus then e-rickshaw {src}[[iiitn]]","out"],
+  ["MNLU Nagpur","National law university on the southern outskirts {unv}","studio"]]}
+];
+
+const STAGES = [
+ {w:"Before arrival",t:"Admission to joining",who:"Parents decide; student has no local knowledge",
+  life:"Hostel allotment, first bank account and UPI, packing lists, joining WhatsApp groups of the new batch.",
+  food:"No orders yet. First app install often happens in the first week on campus.",
+  hook:"Be present at orientation with a campus profile already loaded: hostel, gate, timings.",tag:"hyp"},
+ {w:"Year 1",t:"Fresher",who:"The student, heavily led by seniors and the wing",
+  life:"Mess food is new, restrictions are tightest, the friend group forms in the first eight weeks, the city is unknown.",
+  food:"Small solo orders, birthday treats at midnight, first group orders with the wing. Learns the gate and cut-off rules the hard way.",
+  hook:"Rule-aware checkout and last-call alerts matter most here. Explore offers; city food guide.",tag:"hyp"},
+ {w:"Year 2",t:"Settled",who:"The friend group and the club",
+  life:"Clubs, sports teams, gym habit, a fixed squad. Knows every workaround on campus.",
+  food:"Highest group-order frequency. Club meetings and practice sessions create fixed weekly occasions.",
+  hook:"Squad cart with split, hostel drop slots, club accounts, Fuel Mode for gym and sports.",tag:"hyp"},
+ {w:"Year 3",t:"Organiser and intern",who:"The student, now with a stipend",
+  life:"Runs fests and clubs, takes a summer or semester internship, often in another city.",
+  food:"Orders for teams and events. During internships the student is an off-campus customer in a new city.",
+  hook:"Event ordering for clubs. Benefits that travel: Student Rewards already works at home and on internships in another city {src}[[sw_rewards]].",tag:"hyp"},
+ {w:"Final year",t:"Placements and farewell",who:"The student; money is less tight",
+  life:"Placement preparation runs late for weeks, then treats, farewells and trips follow offers.",
+  food:"Late-night study orders, then the biggest dine-out and party occasions of the degree.",
+  hook:"Placement-season priority slots, Dineout for treats, group bookings.",tag:"hyp"},
+ {w:"After",t:"First job, new city",who:"A young professional",
+  life:"Moves city, sets up a flat, loses the mess.",
+  food:"Daily dependence on delivery and Instamart begins.",
+  hook:"Hand the student over to Swiggy One. Swiggy also runs a Corporate Rewards programme tied to work email {src}[[sw_corp]]; nothing links the two today {jdg}.",tag:"jdg"}
+];
+const PROG = [
+ ["B.Tech, 4 years","Semester rhythm; internship after year 3; placement season from December of final year","The reference case above"],
+ ["MBBS, 5.5 years","Clinical postings from the second year; a full internship year in the hospital; then PG residency","No long vacations. Duty hours replace the class timetable {src}[[udf]]"],
+ ["Law and architecture, 5 years","Internship in every break (law); studio submissions and juries (architecture)","Deadline weeks behave like exam weeks, several times a term {hyp}"],
+ ["MBA, 2 years","Everything is compressed: internship hunt in term 1, summer internship, final placements","Fresher and final-year behaviour overlap; highest spend per head {hyp}"],
+ ["BA, BSc, BCom, 3 years","Mostly day scholars; many study for entrance exams alongside","Lifecycle is weaker; the PG or home is the address {hyp}"],
+ ["PhD, 5+ years","On campus all year on a stipend, including vacations","The only customers left on a residential campus in May and December {hyp}"]
+];
+// Month demand index 0-3 (our reading; varies by institution)
+const MONTHS = ["Jul","Aug","Sep","Oct","Nov","Dec","Jan","Feb","Mar","Apr","May","Jun"];
+const CAL = [
+ ["Residential campus",[2,3,3,2,3,1,2,3,3,3,0,0]],
+ ["Medical campus",[2,2,2,2,2,2,2,2,2,2,2,2]],
+ ["City day college",[1,2,2,1,2,1,2,2,2,2,0,0]],
+ ["Research scholars",[2,2,2,2,2,2,2,2,2,2,2,2]]
+];
+const CALNOTE = ["New batch arrives; orientation","Clubs recruit; first group orders","Mid-semester exams","Fests, then Diwali break","End-semester exams","Winter break; placements begin","New semester; tech fests","Cultural fests and sports meets","Mid-semesters; Holi","End-semesters; farewells","Summer break; internships","Summer break; internships"];
+// Day clock lanes: [label, [[start,end,text,color]]] hours 6..30 (30 = 6 AM next day)
+const CLOCK = [
+ ["Mess meals",[[7.5,9.5,"Breakfast","s3"],[12,14,"Lunch","s3"],[17,18,"Snacks","s3"],[19.5,21.5,"Dinner","s3"]]],
+ ["Classes and labs",[[8,13,"Morning","mut"],[14,17.5,"Afternoon","mut"]]],
+ ["Clubs, gym, sports",[[6,7.5,"Gym","mut"],[17.5,20,"Clubs, sport","mut"],[21.5,24,"Meetings","mut"]]],
+ ["Riders allowed in",[[6,23,"Typical entry window","s1"]]],
+ ["Unserved windows",[[9.5,12,"No breakfast","s2"],[16,17,"","s2"],[21.5,26,"After-mess gap","s2"]]]
+];
+
+const BEV = [
+ `<b>Frequency is high among hostellers.</b> 60.1% of medical students at a private university ordered three or more times a week; most spent ₹150 to ₹400 an order {src}[[st_gnoida]]. Among Delhi medical and dental interns about 75% ordered once a week and 6.3% more than seven times {src}[[st_delhi]].`,
+ `<b>Mess food is the baseline, not the choice.</b> In a Pune hostel study only 12.2% never ate outside food; 14.15% did so often {src}[[st_mess]].`,
+ `<b>Late night is the growth occasion.</b> Orders after 11 PM grow about 3x dinner {src}[[sw_hie]]. Swiggy's Late Night Eats covers 10 PM to 5 AM with 30,000+ restaurants in 30 cities {src}[[sw_late]].`,
+ `<b>Peers trigger orders.</b> Swiggy's own explanation for Campus Streaks is that one student's order sets off the group {src}[[sw_streaks]]. IIT Bhilai and BITS Hyderabad lead on multiple items per order {src}[[sw_rewards_pr]].`,
+ `<b>Health is rising on campus.</b> EatRight orders from students grew 40%+ in a year; one in three student orders is EatRight; over half of these customers order at least twice a month; high protein leads {src}[[sw_eatright]].`,
+ `<b>Dining out is a Gen Z occasion.</b> Gen Z is growing 3x other cohorts in dining out and pre-booked tables grow 7x walk-ins {src}[[sw_hie]]. Eating out and ordering in are among Gen Z's strongest spending categories {src}[[bcg]].`,
+ `<b>Quick commerce fills the room.</b> Student baskets in Pune run ₹150 to ₹250 and hostel-adjacent dark stores see steady daytime flow {src}[[qc_pune]]. In a Patna study, 40 to 45% said late-night delivery prompts orders {src}[[st_patna]].`,
+ `<b>Price decides.</b> Swiggy built three affordability formats in a year: 99 Store at ₹49, ₹79 and ₹99 in 500+ cities {src}[[sw_99]], Toing at ₹100 to ₹150 aimed at students {src}[[sw_toing_inc]], and Student Rewards.`,
+ `<b>Junk food is habitual.</b> Nearly half of Hyderabad college students in one study ate junk food more than three times a week {src}[[st_hyd]].`
+];
+
+const CAP = [
+ ["Food delivery","₹10,054 Cr GOV and 19.8 mn monthly users in Q2 FY27 {src}[[sw_q2,sw_q2_open]]","Works wherever a rider can reach the student","Address ends at the campus gate. No hostel, wing or gate logic; no cut-off awareness","mid"],
+ ["Student Rewards","3 lakh students, 3,500 campuses in three months; One Lite at ₹1 for three months; ID-card sign-up {src}[[sw_rewards_pr]]","Verifies who is a student and which campus","One offer for every student type and every year of study","mid"],
+ ["Campus Streaks","4,800+ campuses, 310 cities; collective 24-hour target twice a week {src}[[sw_streaks]]","Proves campus-level collective behaviour","Rewards ordering together but delivers each order alone","hi"],
+ ["Bolt (10-minute food)","About 10% of food orders; retention 4 to 6 points above average {src}[[sw_bolt]]","Fast snacks from within 2 km","Needs restaurants within 2 km, which outskirts campuses lack","mid"],
+ ["99 Store and Toing","₹49 to ₹99 dishes with free delivery in 500+ cities {src}[[sw_99]]; Toing for ₹100 to ₹150 meals {src}[[sw_toing]]","Fits student budgets","Not tied to campus timings or group orders","hi"],
+ ["EatRight and High Protein","1 in 9 orders in January 2026 {src}[[sw_eatright_pr]]; 10 lakh+ dishes in 160+ cities {src}[[sw_hp]]; campus leaderboard {src}[[sw_eatright]]","Strongest student trend in Swiggy's own data","No link to gym or sports schedules, or to student price points","hi"],
+ ["Late Night Eats","10 PM to 5 AM category, 30,000+ restaurants, 30 cities {src}[[sw_late]]","Matches the student clock","Does not know which campuses accept riders after 11 PM","mid"],
+ ["Instamart","14.8 mn monthly users, ₹9,230 Cr GOV, net order value ₹506 in Q2 FY27 {src}[[sw_q2]]","Room essentials and snacks","Student baskets are ₹150 to ₹250 {src}[[qc_pune]], well under the average order","mid"],
+ ["Dineout and Scenes","20% off bills over ₹799 for students {src}[[sw_rewards_pr]]; Dineout targets about 5x topline by FY31 {src}[[sw_cmd]]","Fits city-centre colleges and final-year treats","Slots are not filtered by hostel in-time; no group booking for squads","mid"],
+ ["Swiggy One","Membership across food, quick commerce and dining; over 35% of users use more than one service {src}[[sw_multi]]","The retention vehicle after graduation","No student-to-professional path","mid"],
+ ["Builders MCP","Food, Instamart, Dineout and Scenes tools are callable; rules, batching and lockers are not","Lets a campus layer sit on top without changing the core app","The campus layer itself does not exist","hi"]
+];
+const RIVALS = [
+ ["Zomato (Eternal)","No formal national student programme found; occasional campus promo codes {unv}[[zom]]","Swiggy leads on students in India. The lead is in offers, which are easy to copy"],
+ ["Grubhub Campus, now DoorDash (US)","Links university meal plans to the app at 360+ universities serving 45 lakh students {src}[[grubhub]]; DoorDash is buying the unit for $300 mn {src}[[dd_grub]]","Integration with the institution, not discounts, is what became valuable"],
+ ["Ele.me (China)","Started by students in a Shanghai dormitory {src}[[eleme]]; later signed canteen-delivery deals covering about 2,000 institutions {src}[[eleme_canteen]]","Campus canteens can be supply, not just competition"]
+];
+
+const NEEDS = [
+ {k:"gate",n:"The last 300 metres",d:"The app's address ends at the gate. Riders are stopped, students walk, orders go cold or get refused after cut-off.",
+  ev:`IIT Bombay: riders only 6 AM to 11 PM, later orders at the gate {src}[[iitb]]. IIT Roorkee restricted rider entry in 2019 {src}[[iitr]]. IIIT Delhi: handover at reception {src}[[iiitd]]. IGGMCH Nagpur: guard post only {src}[[iggmch]]. A Jamia student was refused food at 7.45 PM against an 8 PM rule {src}[[jamia]].`,
+  a:["nat","town","med","bsch","studio"],cap:"Food delivery, Builders MCP",gap:"No campus rule profile; no pickup points; checkout accepts orders that cannot be delivered",idea:"Campus Clock",s:[5,5,4,4,3,3]},
+ {k:"night",n:"The after-mess gap",d:"Mess dinner ends early, canteens close, gates shut to riders, and the campus stays awake for four more hours.",
+  ev:`Late-night orders grow about 3x dinner {src}[[sw_hie]]. Late Night Eats exists in 30 cities but is not campus-aware {src}[[sw_late]]. Mess and gate timings are typical values to confirm {hyp}.`,
+  a:["nat","bsch","med","studio","out"],cap:"Late Night Eats, Bolt",gap:"No last-call alert before cut-off; no after-hours route such as a gate locker or night canteen on the app",idea:"Campus Clock, night canteen",s:[5,4,4,4,2,4]},
+ {k:"ticket",n:"Small tickets, full fees",d:"A ₹150 solo order carries the same delivery cost as a ₹600 one. Neighbours in a wing order separately within minutes.",
+  ev:`Most student orders are ₹150 to ₹400 {src}[[st_gnoida]]; quick-commerce baskets ₹150 to ₹250 {src}[[qc_pune]]. Swiggy answers with price formats {src}[[sw_99,sw_toing]], not with batching.`,
+  a:["nat","town","out","state","coach"],cap:"99 Store, Toing, Campus Streaks, Instamart",gap:"No hostel drop slot that pools 3 to 5 orders into one rider trip",idea:"Hostel drop batching, hostel group-buy",s:[4,5,3,5,3,4]},
+ {k:"desert",n:"Supply deserts on the outskirts",d:"New campuses are built where land is cheap. Few restaurants fall inside the delivery radius and fees are high.",
+  ev:`IIM Nagpur is about 15 km from the city centre {src}[[iimn]]; IIIT Nagpur is reached by bus and e-rickshaw {src}[[iiitn]]. 61.4% of colleges are rural {src}[[aishe_2021]]. Size of the gap per campus is unmeasured {hyp}.`,
+  a:["out","bsch","town"],cap:"Delivery network",gap:"No scheduled batch runs from city restaurants; no supply-gap map to recruit partners",idea:"Event and Partner Network, hostel drop",s:[5,4,3,3,2,3]},
+ {k:"group",n:"Ordering as a squad",d:"Group orders are collected on WhatsApp, paid by one person and settled over days.",
+  ev:`Swiggy says one student's order catalyses the group {src}[[sw_streaks]]; some campuses lead on multi-item orders {src}[[sw_rewards_pr]]. Share of orders that are group orders is unknown {hyp}.`,
+  a:["nat","town","bsch","out"],cap:"Food delivery, Dineout",gap:"No shared cart with item-wise split for a wing or club",idea:"Occasion Mode: squad cart and split",s:[3,4,3,4,4,3]},
+ {k:"event",n:"Fests, clubs and occasions",d:"Clubs pay out of pocket and chase reimbursements; restaurants near campus are surprised by fest-day demand.",
+  ev:`Evidence is thin and mostly from our own experience {hyp}. Swiggy Scenes and Dineout exist but are not tied to a campus calendar {jdg}.`,
+  a:["nat","town","studio","city"],cap:"Dineout, Scenes",gap:"No club accounts; no event registry that forecasts demand for partners",idea:"Campus Pulse and Event Network, club accounts",s:[3,2,2,4,3,3]},
+ {k:"fuel",n:"Nutrition a student can see and afford",d:"Gym and sports students want protein at mess-plus prices and at the right time around a workout.",
+  ev:`EatRight orders from students up 40%+; one in three student orders {src}[[sw_eatright]]. Healthy share of late-night orders up about 10% {src}[[sw_eatright]].`,
+  a:["bsch","nat","med","town"],cap:"EatRight, High Protein, Instamart",gap:"Discovery is by dish, not by goal and timing; no restaurant plus Instamart combos",idea:"Fuel Mode",s:[3,3,4,5,4,3]},
+ {k:"odd",n:"Meals on an irregular clock",d:"Interns, residents, studio and lab students cannot predict when they eat or leave their post to collect.",
+  ev:`62% of interns and PG medical students work 72+ hours a week {src}[[udf]]; 60.1% of medical students order three or more times a week {src}[[st_gnoida]].`,
+  a:["med","studio","bsch"],cap:"Food delivery, Bolt",gap:"No deliver-to-department or hold-at-pickup-point option",idea:"Campus Clock pickup points",s:[4,4,3,3,3,3]},
+ {k:"info",n:"Campus rules are folklore",d:"Timings, gates and pickup points live in seniors' heads and WhatsApp groups. Riders and freshers both guess.",
+  ev:`Curfews differed hostel by hostel within Delhi University {src}[[du_curfew]]; Jamia changed its rule within days of a protest {src}[[jamia]]. Rules change and nobody publishes them.`,
+  a:["nat","town","med","city","studio"],cap:"Student Rewards (campus verification)",gap:"No verified, maintained rule set per campus and hostel",idea:"Campus Pulse (polls, then hostel-office verification)",s:[4,5,3,3,3,2]},
+ {k:"life",n:"One offer for five different years",d:"A fresher and a final-year student get the same deal, and the relationship ends at graduation.",
+  ev:`Student Rewards covers ages 18 to 25 with one benefit set {src}[[sw_rewards,sw_rewards_pr]]. A separate Corporate Rewards programme exists {src}[[sw_corp]].`,
+  a:["nat","town","bsch","city","state"],cap:"Student Rewards, Swiggy One",gap:"No stage-based offers; no handover from student to working professional",idea:"Flex Pass and Lifecycle",s:[2,3,3,5,4,4]}
+];
+const NDIM = [["Need strength",25],["Frequency",20],["Evidence",15],["Swiggy fit",15],["Ease to pilot",15],["Revenue potential",10]];
+
+const SIZING = [
+ ["reg","Students in regular (non-distance) study","lakh",300,450,400,5,"4.50 crore less about 11% distance enrolment {der}[[aishe_c360,aishe_1920]]"],
+ ["urb","Share studying where delivery can reach","%",20,80,46,1,"172 lakh of 370 lakh were in urban institutions in 2018-19 {src}[[cw]]"],
+ ["hos","Of these, on-campus hostellers","%",5,40,14,1,"National hostel use was about 11% of students {der}[[cw]]; higher in cities {hyp}"],
+ ["pg","Of these, migrants in PGs and flats","%",5,40,16,1,"24% of students were migrants {src}[[cw]]; the rest of them after hostels {der}"],
+ ["ah","Hostellers who order in a month","%",10,90,45,5,"To be replaced by survey {hyp}"],
+ ["ap","PG students who order in a month","%",10,90,45,5,"To be replaced by survey {hyp}"],
+ ["ad","Day scholars who order in a month","%",0,60,15,5,"To be replaced by survey {hyp}"],
+ ["oh","Orders a month, hosteller","",1,16,5,1,"Studies show weekly to 3+ a week {src}[[st_delhi,st_gnoida]]"],
+ ["op","Orders a month, PG student","",1,20,7,1,"No mess to fall back on {hyp}"],
+ ["od","Orders a month, day scholar","",1,10,3,1,"{hyp}"],
+ ["aov","Average order value","₹",120,400,220,10,"Most orders ₹150 to ₹400 {src}[[st_gnoida]]"],
+ ["mon","Months on campus in a year","",8,12,10,1,"Two long breaks {jdg}"],
+ ["sw","Swiggy's share of these orders","%",20,70,43,1,"Illustrative; Swiggy does not publish a student share {hyp}"],
+ ["lost","Hosteller orders lost to gate, cut-off or distance","%",0,40,15,1,"The prize for a campus layer. Survey question 1 {hyp}"]
+];
+const TODO = [
+ ["Share of hostellers, PG residents and day scholars on our campus","Sizing: residency split"],
+ ["Orders per month and typical order value by residency","Sizing: frequency and order value"],
+ ["How often an order was abandoned, refused or went cold because of gate, cut-off or distance","Sizing: lost orders; Need 1 and 2"],
+ ["Actual mess, canteen, gate and rider timings per hostel, checked with the hostel office","Day clock; Need 9"],
+ ["One-hour gate observation: riders arriving, wait time, handoff location","Need 1"],
+ ["Share of orders placed as a group, and how the bill is split","Need 5"],
+ ["Restaurants serviceable from campus at 1 PM, 9 PM and midnight (count in the app)","Need 4; archetype scores"],
+ ["Interest in protein and health options, and price ceiling","Need 7"],
+ ["How ordering changed from first year to now","Lifecycle stages"]
+];
+const DECK = {
+ answer:"Campus Insight: India's 4.5 crore students are not one segment. Residency, gate rules and distance from the city split campuses into ten archetypes, and Swiggy's current student offer treats them all the same.",
+ india:"The market is the private college and the PG, not only the IIT hostel. IITs and NITs are about half a percent of students; a quarter of all students have moved city to study.",
+ city:"One city, three delivery problems: easy in the core, slow at the edge, absent on the outskirts. Nagpur's IIM, IIIT, AIIMS and law university all sit outside the city's food markets.",
+ archetypes:"Ten campus archetypes, scored on eight structural traits. Delivery friction is highest where students are most residential and most awake at night.",
+ lifecycle:"Three clocks run student demand: the day (mess and gate timings), the year (exams, fests, breaks) and the degree (fresher to first job). Swiggy's offer follows none of them.",
+ behaviour:"Hostellers order often and in small tickets, mostly at night, usually prompted by friends. Health is the fastest-growing student choice in Swiggy's own data.",
+ "swiggy-fit":"Swiggy has the pieces (Student Rewards, Campus Streaks, Late Night Eats, EatRight, 99 Store, Builders MCP) but no layer that knows a campus.",
+ needs:"Ten unmet needs, ranked. The top cluster is delivery mechanics: the gate, the after-mess gap and small-ticket batching. These define the prototype.",
+ numbers:"Student food delivery is a multi-thousand-crore pool on stated assumptions; the campus layer's prize is the share of hosteller orders lost to gates, cut-offs and distance."
+};
+const $ = id => document.getElementById(id);
+const SIDX = {}; SRC.forEach((s, i) => { SIDX[s[0]] = i + 1; });
+const TAGS = {src:"sourced", der:"derived", jdg:"our reading", hyp:"to test", unv:"unverified"};
+const fmt = s => s
+  .replace(/\{(src|der|jdg|hyp|unv)\}/g, (m, t) => `<i class="tag ${t}">${TAGS[t]}</i>`)
+  .replace(/\[\[([a-z0-9_,]+)\]\]/g, (m, ks) => ks.split(",").map(k => `<a class="cite" href="#evidence" data-src="${k}" title="${(SRC[SIDX[k] - 1] || ["", "?"])[1].replace(/"/g, "&quot;")}">[${SIDX[k] || "?"}]</a>`).join(""));
+const deck = k => `<div class="deck"><p><span class="eyebrow">For the deck</span><br><span data-copy>${DECK[k]}</span></p><button class="btn" type="button" data-copybtn>Copy line</button></div>`;
+const head = (eye, h, p) => `<div class="sec-h"><span class="eyebrow">${eye}</span><h2>${h}</h2><p>${fmt(p)}</p></div>`;
+const AN = {}; ARCH.forEach(a => { AN[a.k] = a; });
+const inr = cr => cr >= 1000 ? "₹" + (Math.round(cr / 10) * 10).toLocaleString("en-IN") + " Cr" : "₹" + Math.round(cr) + " Cr";
+
+/* ---------- sizing model (pure) ---------- */
+const A = {}; SIZING.forEach(r => { A[r[0]] = r[5]; });
+function model(a) {
+  const reach = a.reg * a.urb / 100;                       // lakh students
+  const seg = [
+    ["On-campus hostellers", reach * a.hos / 100, a.ah, a.oh],
+    ["Migrants in PGs and flats", reach * a.pg / 100, a.ap, a.op],
+    ["Day scholars", reach * (100 - a.hos - a.pg) / 100, a.ad, a.od]
+  ].map(([n, st, act, ord]) => {
+    const active = st * act / 100, orders = active * ord;  // lakh orders a month
+    return {n, st, active, orders, gov: orders * a.aov * a.mon / 100}; // ₹ Cr a year (lakh x ₹ = ₹ lakh; /100 = Cr)
+  });
+  const pool = seg.reduce((t, s) => t + s.gov, 0);
+  return {reach, seg, pool, swiggy: pool * a.sw / 100, prize: seg[0].gov * a.lost / (100 - a.lost) * a.sw / 100};
+}
+
+/* ---------- needs ranking ---------- */
+const W = NDIM.map(d => d[1]);
+const rank = () => { const tw = W.reduce((a, b) => a + b, 0) || 1; return NEEDS.map(n => ({...n, sc: n.s.reduce((t, v, i) => t + v * W[i], 0) / tw / 5 * 100})).sort((a, b) => b.sc - a.sc); };
+
+/* ---------- ANSWER ---------- */
+function buildAnswer() {
+  $("v-answer").innerHTML = `
+  <div class="hero">
+    <span class="eyebrow">Swiggy Food for Thought 2.0 · campus ecosystem study · December 2026</span>
+    <h1>A campus is a gate, a clock and a crowd. Swiggy's app sees a pin on a map.</h1>
+    <p class="lead">This study follows one chain: India, city, campus, student, behaviour, Swiggy opportunity. It classifies Indian campuses into ten archetypes, maps how student life runs by the day, the year and the degree, and ends with the ten unmet needs Swiggy can realistically solve. Every claim is tagged ${fmt("{src} {der} {jdg} {hyp} {unv}")} and numbered sources are in the Evidence tab.</p>
+    <div class="chain"><a href="#india">India</a><b>→</b><a href="#city">City</a><b>→</b><a href="#archetypes">Campus</a><b>→</b><a href="#lifecycle">Student</a><b>→</b><a href="#behaviour">Behaviour</a><b>→</b><a href="#swiggy-fit">Swiggy</a><b>→</b><a href="#needs">Unmet needs</a></div>
+  </div>
+  ${deck("answer")}
+  <div class="grid g4">
+    <div class="kpi dark"><span class="eyebrow">Students in higher education</span><div class="v num">4.50<small>crore</small></div><div class="l">Across 1,289 universities and 48,246 colleges, 2023-24 ${fmt("{src}[[aishe_c360,aishe_dh]]")}</div></div>
+    <div class="kpi"><span class="eyebrow">Moved city to study</span><div class="v num">~1.1<small>crore</small></div><div class="l">24% migrant share from 2018-19 applied to today's enrolment ${fmt("{der}[[cw]]")}</div></div>
+    <div class="kpi"><span class="eyebrow">Student food-delivery pool</span><div class="v num" id="k-pool">–</div><div class="l">All platforms, a year, on the assumptions in the Numbers tab ${fmt("{hyp}")}</div></div>
+    <div class="kpi"><span class="eyebrow">Campuses Swiggy already touches</span><div class="v num">4,800<small>+</small></div><div class="l">On Campus Streaks, in 310 cities ${fmt("{src}[[sw_streaks]]")}</div></div>
+  </div>
+  <div><div class="sec-h" style="margin-bottom:12px"><h2>What the study found</h2></div><ol class="finds">${FINDS.map(f => `<li><div>${fmt(f)}</div></li>`).join("")}</ol></div>
+  <div class="grid g2">
+    <div class="panel"><div class="sec-h" style="margin-bottom:10px"><h3>The three needs that rank highest</h3><p>Ranked on six criteria with the default weights. Change the weights in Unmet needs.</p></div><div id="top3" class="grid"></div></div>
+    <div class="panel"><div class="sec-h" style="margin-bottom:10px"><h3>How the study flows into the prototype</h3></div>
+      <div class="tw"><table>
+        <tr><th>Step</th><th>Output</th><th>Tab</th></tr>
+        <tr><td>Campus archetypes</td><td>Ten types scored on eight structural traits</td><td><a href="#archetypes">Campus archetypes</a></td></tr>
+        <tr><td>Student behaviours</td><td>Ten behaviours by archetype; day, year and degree clocks</td><td><a href="#lifecycle">Lifecycle</a>, <a href="#behaviour">Behaviour</a></td></tr>
+        <tr><td>Pain points</td><td>Ten unmet needs with evidence</td><td><a href="#needs">Unmet needs</a></td></tr>
+        <tr><td>Swiggy capabilities</td><td>Eleven existing products against campus fit</td><td><a href="#swiggy-fit">Swiggy fit</a></td></tr>
+        <tr><td>Gaps</td><td>What each product lacks on campus</td><td><a href="#swiggy-fit">Swiggy fit</a></td></tr>
+        <tr><td>Priority opportunities</td><td>Three, mapped to the idea bank</td><td><a href="#needs">Unmet needs</a></td></tr>
+      </table></div>
+      <p class="note warn" style="margin-top:12px">Scores, the day clock and the sizing are our reading of public evidence. The campus survey and gate observation listed in Evidence are what turn them into findings.</p>
+    </div>
+  </div>`;
+}
+function drawTop3() {
+  const r = rank().slice(0, 3);
+  $("top3").innerHTML = r.map((n, i) => `<div class="camp"><b>${i + 1}. ${n.n} <span class="pill">${n.sc.toFixed(0)}/100</span></b>${n.d}<br><span class="eyebrow">Idea bank: ${n.idea}</span></div>`).join("");
+}
+
+/* ---------- INDIA ---------- */
+function bars(rows, max, unit) {
+  return `<div class="bars">${rows.map(r => `<div class="br" data-tip="${r[0]}: ${r[1]} ${unit}"><div>${r[0]}${r[3] ? `<small>${fmt(r[3])}</small>` : ""}</div><div class="trk"><i style="width:${Math.max(.6, r[1] / max * 100)}%"></i></div><div class="val">${r[2]}</div></div>`).join("")}</div>`;
+}
+function buildIndia() {
+  $("v-india").innerHTML = `
+  ${head("India · the base", "4.5 crore students, and most are not where the case studies look", "The same student base cut six ways. Shares for mode, location, migration and hostel use come from earlier surveys and are applied to 2023-24 enrolment, so treat them as estimates.")}
+  ${deck("india")}
+  <div class="grid g4">
+    <div class="kpi"><span class="eyebrow">Gross enrolment ratio</span><div class="v num">30</div><div class="l">Of the 18 to 23 age group, 2023-24 ${fmt("{src}[[aishe_c360]]")}</div></div>
+    <div class="kpi"><span class="eyebrow">Private unaided colleges</span><div class="v num">70<small>%</small></div><div class="l">Of institutions; 50.8% of college enrolment ${fmt("{src}[[aishe_dh,aishe_fpj]]")}</div></div>
+    <div class="kpi"><span class="eyebrow">Colleges above 3,000 students</span><div class="v num">3.6<small>%</small></div><div class="l">18.5% had fewer than 100, in 2017-18 ${fmt("{src}[[aishe_1718]]")}</div></div>
+    <div class="kpi"><span class="eyebrow">Colleges in rural areas</span><div class="v num">61.4<small>%</small></div><div class="l">And 43% of universities, 2020-21 ${fmt("{src}[[aishe_2021]]")}</div></div>
+  </div>
+  <div class="grid g2">
+    <div class="panel"><div class="sec-h" style="margin-bottom:12px"><h3>Six cuts of the student base (lakh students)</h3></div>
+      ${bars([
+        ["All higher education", 450, "450", "{src}[[aishe_c360]]"],
+        ["Regular, non-distance", 400, "~400", "11.1% distance share, 2019-20 {der}[[aishe_1920]]"],
+        ["In urban institutions", 207, "~207", "46% share, 2018-19 {der}[[cw]]"],
+        ["Moved city to study", 108, "~108", "24% migrant share, 2018-19 {der}[[cw]]"],
+        ["Living in campus hostels", 49, "~49", "67 lakh beds, 60% used, 2018-19 {der}[[cw]]"],
+        ["In IITs and NITs", 2.44, "2.44", "FY24 {src}[[sbi]]"]
+      ], 450, "lakh")}
+      <p class="note" style="margin-top:12px">Hostels in many institutions meet only part of demand: one estimate puts the unmet share at 30 to 60% of enrolled students ${fmt("{src}[[jll]]")}. The overflow lives in PGs and rented flats just outside the gate.</p>
+    </div>
+    <div class="panel"><div class="sec-h" style="margin-bottom:12px"><h3>Undergraduates by discipline (lakh)</h3></div>
+      ${bars([["Arts", 110, "110"], ["Science", 45.7, "45.7"], ["Engineering and technology", 43.9, "43.9"], ["Commerce", 40.8, "40.8"], ["Medical sciences", 21.3, "21.3", "all medical-science programmes {src}[[aishe_fpj]]"]], 110, "lakh")}
+      <p class="note" style="margin-top:12px">${fmt("Arts, science and commerce students outnumber engineers four to one {der}[[aishe_dh]]. They are mostly day scholars in city and small-town colleges, which is why the day college and the PG ring cannot be left out.")}</p>
+      <div class="sec-h" style="margin:16px 0 8px"><h3>Who runs the colleges (share of college enrolment)</h3></div>
+      <div class="seg" role="img" aria-label="Private unaided 50.8%, government 28.6%, private aided 20.7%"><i style="width:50.8%;background:var(--s1)">50.8%</i><i style="width:28.6%;background:var(--s2)">28.6%</i><i style="width:20.7%;background:var(--s3)">20.7%</i></div>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Private unaided</span><span><i style="background:var(--s2)"></i>Government</span><span><i style="background:var(--s3)"></i>Private aided</span><span>${fmt("{src}[[aishe_fpj]]")}</span></div>
+    </div>
+  </div>
+  <div class="panel"><div class="sec-h" style="margin-bottom:10px"><h3>How many campuses of each kind</h3></div>
+    <div class="tw"><table>
+      <tr><th>Kind</th><th>Count</th><th>What it means for Swiggy</th></tr>
+      <tr><td>IITs / NITs / IIITs / IIMs</td><td class="n">23 / 31 / 25 / 21</td><td>${fmt("About 100 campuses {src}[[pib_inst,rs_pq]]. Small in number, residential, high visibility: the natural pilot sites")}</td></tr>
+      <tr><td>Medical colleges</td><td class="n">839</td><td>${fmt("1,40,664 MBBS seats for 2026-27 {src}[[nmc]]; 20 functional AIIMS {src}[[pib_inst]]. A separate clock and year-round demand")}</td></tr>
+      <tr><td>Private universities</td><td class="n">510</td><td>${fmt("Now 47% of universities {src}[[ugc_c360]]. The township campuses are here")}</td></tr>
+      <tr><td>State universities</td><td class="n">460</td><td>${fmt("Each affiliates hundreds of colleges {src}[[ugc_c360]]")}</td></tr>
+      <tr><td>Deemed universities</td><td class="n">128</td><td>${fmt("Often medical or technical groups {src}[[ugc_c360]]")}</td></tr>
+      <tr><td>Central universities</td><td class="n">56</td><td>${fmt("Large residential campuses {src}[[ugc_c360]]")}</td></tr>
+      <tr><td>Colleges</td><td class="n">48,246</td><td>${fmt("The long tail; seven in ten are private unaided {src}[[aishe_dh]]")}</td></tr>
+    </table></div>
+    <p class="note good" style="margin-top:12px">${fmt("Student demand is not a metro story. More than a third of Student Rewards sign-ups came from towns such as Manipal, Patiala, Dehradun and Mangaluru, and 2,800 of the 4,800 Campus Streaks campuses are outside metros {src}[[sw_rewards_pr,sw_streaks]].")}</p>
+  </div>`;
+}
+
+/* ---------- CITY ---------- */
+function buildCity() {
+  $("v-city").innerHTML = `
+  ${head("City · Nagpur as the lens", "One city holds every campus type, and three different delivery problems", "Nagpur has an NIT, an IIM, an AIIMS, an IIIT, a national law university, two government medical colleges, a state university, a private university and a ring of private colleges: about 228 colleges in all {src}[[ngp_count]]. Sorting them by distance from the city's food markets shows why one Swiggy experience cannot fit all.")}
+  ${deck("city")}
+  <div class="grid g3">${NAGPUR.map(b => `<div class="band"><h3>${b.band}<small>${b.sub}</small></h3>${b.c.map(c => `<div class="camp"><b>${c[0]} <span class="pill">${AN[c[2]].n}</span></b>${fmt(c[1])}</div>`).join("")}</div>`).join("")}</div>
+  <div class="panel"><div class="sec-h" style="margin-bottom:10px"><h3>Same city, different problem</h3></div>
+    <div class="tw"><table>
+      <tr><th></th><th>In the city</th><th>City edge</th><th>Outskirts</th></tr>
+      <tr><td><b>Restaurants in reach</b></td><td>Hundreds</td><td>Tens</td><td>${fmt("A handful {hyp}")}</td></tr>
+      <tr><td><b>What blocks an order</b></td><td>Gate and hostel rules</td><td>Delivery time and fee</td><td>No supply at all, especially at night</td></tr>
+      <tr><td><b>What students do instead</b></td><td>Walk to the gate; step out to eat</td><td>Order rarely; eat near the PG</td><td>Plan group orders; stock up; wait for weekend city trips</td></tr>
+      <tr><td><b>What would help</b></td><td>Campus Clock: rules, pickup points, last call</td><td>Hostel drop slots to pool orders</td><td>Scheduled batch runs from city restaurants; partner network</td></tr>
+      <tr><td><b>Swiggy products that fit today</b></td><td>Food, Bolt, Late Night Eats, Dineout</td><td>Food, Instamart where a dark store reaches</td><td>Very few</td></tr>
+    </table></div>
+    <p class="note warn" style="margin-top:12px">${fmt("Locations marked {unv} are from general knowledge and need a map check. Restaurant counts in reach are {hyp}: count them in the app from each campus at 1 PM, 9 PM and midnight. That one table would be strong primary evidence for the Campus Insight slide.")}</p>
+  </div>
+  <div class="panel hot"><h3>Why a city lens helps the case</h3><ul class="tight" style="margin-top:8px">
+    <li>It shows the archetypes are real and coexist within one delivery zone, so a campus layer has to be configured per campus, not per city.</li>
+    <li>It gives a pilot design: one in-city residential campus, one outskirts campus and one medical campus in the same city share riders and restaurants but test three different needs.</li>
+    <li>Any tier-2 education city repeats the pattern: Bhubaneswar, Dehradun, Patiala, Manipal and Vellore all show up in Swiggy's own student data ${fmt("{src}[[sw_rewards_pr,sw_streaks]]")}.</li>
+  </ul></div>`;
+}
+
+/* ---------- ARCHETYPES ---------- */
+const q = v => `q${v}`;
+function matrix(dims, key, id) {
+  return `<div class="mxw"><div class="mx" style="grid-template-columns:minmax(170px,1.6fr) repeat(${dims.length},minmax(58px,1fr))"><div></div>${dims.map(d => `<div class="hh" data-tip="${d[1]}">${d[0]}</div>`).join("")}${ARCH.map(a => `<div class="hr">${a.n}</div>${a[key].map((v, i) => `<div class="mc ${q(v)}" data-tip="${a.n} · ${dims[i][0]}: ${["none", "low", "medium", "high"][v]}">${v}</div>`).join("")}`).join("")}</div></div>
+  <div class="scale"><span><i class="q0"></i>0 none</span><span><i class="q1"></i>1 low</span><span><i class="q2"></i>2 medium</span><span><i class="q3"></i>3 high</span></div><p class="note" style="margin-top:8px">${fmt("Scores are our reading {jdg}; the survey and gate observation test them.")}</p>`;
+}
+let curA = "nat";
+function drawArch() {
+  const a = AN[curA];
+  document.querySelectorAll("#achips .chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.k === curA));
+  $("acard").innerHTML = `<h3>${a.n}</h3><p class="eyebrow">${a.ex}</p>
+  <dl class="kv"><dt>Size</dt><dd>${a.size}</dd><dt>Residency</dt><dd>${a.res}</dd><dt>Location</dt><dd>${a.loc}</dd><dt>Gates and timings</dt><dd>${a.gate}</dd><dt>Food inside</dt><dd>${a.food}</dd><dt>Restaurants nearby</dt><dd>${a.near}</dd><dt>Delivery access</dt><dd>${a.acc}</dd><dt>Hotspots</dt><dd>${a.hot}</dd><dt>Behaviour</dt><dd>${a.beh}</dd><dt>Biggest unmet need</dt><dd><b>${a.need}</b></dd><dt>Evidence</dt><dd>${fmt(a.ev)}</dd></dl>
+  <p class="note">Descriptions of size, gates and food inside are typical patterns ${fmt("{jdg}")}; named examples and figures are sourced where tagged.</p>`;
+}
+function buildArch() {
+  $("v-archetypes").innerHTML = `
+  ${head("Campus · archetypes", "Ten kinds of campus, sorted by what makes delivery hard", "Ownership and discipline are how colleges are listed. For Swiggy the useful split is structural: who lives inside, how far the city is, what the gate allows and how late the campus stays awake. Pick an archetype to see its profile.")}
+  ${deck("archetypes")}
+  <div class="chips" id="achips">${ARCH.map(a => `<button class="chip" type="button" data-k="${a.k}">${a.n}</button>`).join("")}</div>
+  <div class="card" id="acard"></div>
+  <div class="panel"><div class="sec-h" style="margin-bottom:12px"><h3>Structure of each archetype</h3></div>${matrix(SDIM, "s")}</div>
+  <div class="panel"><div class="sec-h" style="margin-bottom:10px"><h3>Where the listed campus types fall</h3><p>The fourteen types in the study brief, mapped to the archetypes.</p></div>
+    <div class="tw"><table><tr><th>Type in the brief</th><th>Archetype</th><th>Note</th></tr>${TYPEMAP.map(t => `<tr><td>${t[0]}</td><td>${t[1].split(", ").map(k => `<span class="pill">${AN[k].n}</span>`).join(" ")}</td><td>${fmt(t[2])}</td></tr>`).join("")}</table></div>
+  </div>`;
+  $("achips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (b) { curA = b.dataset.k; drawArch(); } });
+  drawArch();
+}
+
+/* ---------- LIFECYCLE ---------- */
+function buildLife() {
+  const pos = h => (h - 6) / 24 * 100;
+  const col = {s1: "var(--s1)", s2: "var(--s2)", s3: "var(--s3)", mut: "var(--muted)"};
+  $("v-lifecycle").innerHTML = `
+  ${head("Student · lifecycle", "Three clocks run a student's demand: the day, the year and the degree", "The household study followed a family through life stages. A student's life has stages too, but it also has two shorter cycles that matter as much for food: the 24 hours of a hostel day and the 12 months of an academic year.")}
+  ${deck("lifecycle")}
+  <div class="panel"><div class="sec-h" style="margin-bottom:12px"><h3>Clock 1 · the day on a residential campus</h3><p>${fmt("Typical timings {hyp}. Replace with the real ones for each hostel from the hostel office.")}</p></div>
+    <div class="mxw"><div class="clock">
+      ${CLOCK.map(l => `<div class="row"><div>${l[0]}</div><div class="lane">${l[1].map(b => `<i style="left:${pos(b[0])}%;width:${pos(b[1]) - pos(b[0])}%;background:${col[b[3]]}" data-tip="${l[0]}: ${b[2] || "Evening snack gap"}">${b[2]}</i>`).join("")}</div></div>`).join("")}
+      <div class="row"><div></div><div class="ax">${[6, 9, 12, 15, 18, 21, 24, 27, 30].map(h => `<span style="left:${pos(h)}%;white-space:nowrap${h === 30 ? ";transform:translateX(-100%)" : h === 6 ? ";transform:none" : ""}">${["6 AM", "9", "12 PM", "3", "6 PM", "9", "12 AM", "3", "6 AM"][(h - 6) / 3]}</span>`).join("")}</div></div>
+    </div></div>
+    <div class="legend"><span><i style="background:var(--s3)"></i>Mess open</span><span><i style="background:var(--s1)"></i>Riders allowed in</span><span><i style="background:var(--s2)"></i>Hungry, nothing open</span><span><i style="background:var(--muted)"></i>Occupied</span></div>
+    <p class="note" style="margin-top:12px">${fmt("The after-mess gap is where late-night ordering sits: orders after 11 PM grow about three times as fast as dinner {src}[[sw_hie]]. At IIT Bombay riders may enter only until 11 PM {src}[[iitb]], so the last two-thirds of that window is collected at the gate.")}</p>
+  </div>
+  <div class="panel"><div class="sec-h" style="margin-bottom:12px"><h3>Clock 2 · the academic year</h3><p>${fmt("Relative order demand by month, 0 to 3 {jdg}. Calendars differ by institution; hover a cell for what happens that month.")}</p></div>
+    <div class="mxw"><div class="mx" style="grid-template-columns:minmax(150px,1.4fr) repeat(12,minmax(42px,1fr))"><div></div>${MONTHS.map(m => `<div class="hh">${m}</div>`).join("")}${CAL.map(r => `<div class="hr">${r[0]}</div>${r[1].map((v, i) => `<div class="mc ${q(v)}" data-tip="${r[0]}, ${MONTHS[i]}: ${CALNOTE[i]}">${v}</div>`).join("")}`).join("")}</div></div>
+    <div class="grid g3" style="margin-top:14px">
+      <div class="camp"><b>Peaks</b>Exam weeks (late-night study), fest weeks (groups and guests), the first month of a new batch.</div>
+      <div class="camp"><b>Troughs</b>Diwali week, December break, May and June. A residential campus can lose most of its orders overnight.</div>
+      <div class="camp"><b>Who stays</b>Medical students, interns and research scholars are on campus all year. They are the floor under campus demand.</div>
+    </div>
+  </div>
+  <div><div class="sec-h" style="margin-bottom:12px"><h3>Clock 3 · the degree</h3><p>${fmt("Six stages from admission to first job, for a four-year residential programme. Stage descriptions are hypotheses {hyp} for survey question 9; the product hooks point to the idea bank.")}</p></div>
+    <div class="stages">${STAGES.map(s => `<div class="stage"><div class="when"><b>${s.t}</b>${s.w}</div><dl class="kv"><dt>Who decides</dt><dd>${s.who}</dd><dt>Life</dt><dd>${s.life}</dd><dt>Food</dt><dd>${s.food}</dd><dt>Swiggy hook</dt><dd>${fmt(s.hook)}</dd></dl></div>`).join("")}</div>
+  </div>
+  <div class="panel"><div class="sec-h" style="margin-bottom:10px"><h3>The degree clock changes with the programme</h3></div>
+    <div class="tw"><table><tr><th>Programme</th><th>Rhythm</th><th>What differs</th></tr>${PROG.map(p => `<tr><td><b>${p[0]}</b></td><td>${p[1]}</td><td>${fmt(p[2])}</td></tr>`).join("")}</table></div>
+    <p class="note" style="margin-top:12px">${fmt("Swiggy's Student Rewards sets one benefit for everyone aged 18 to 25 {src}[[sw_rewards]]. None of the three clocks is used: not the hostel's timings, not the exam calendar, not the year of study.")}</p>
+  </div>`;
+}
+
+/* ---------- BEHAVIOUR ---------- */
+function buildBeh() {
+  $("v-behaviour").innerHTML = `
+  ${head("Behaviour", "Ten behaviours, and how strongly each shows up by campus type", "The grid is our reading of the archetypes; the list below it is what published studies and Swiggy's own releases say.")}
+  ${deck("behaviour")}
+  <div class="panel">${matrix(BDIM, "b")}</div>
+  <div class="grid g2">
+    <div class="panel"><div class="sec-h" style="margin-bottom:10px"><h3>What the evidence says</h3></div><ul class="tight">${BEV.map(b => `<li>${fmt(b)}</li>`).join("")}</ul></div>
+    <div class="panel"><div class="sec-h" style="margin-bottom:10px"><h3>Three customers on one campus</h3></div>
+      <div class="tw"><table>
+        <tr><th></th><th>Hosteller</th><th>PG or flat</th><th>Day scholar</th></tr>
+        <tr><td><b>Baseline meal</b></td><td>Mess, already paid for</td><td>Tiffin, cooking or ordering</td><td>Home</td></tr>
+        <tr><td><b>Why they order</b></td><td>To escape or replace a mess meal; late-night hunger</td><td>Daily need</td><td>Treats and outings</td></tr>
+        <tr><td><b>When</b></td><td>After 9.30 PM; weekends</td><td>Lunch and dinner</td><td>College hours; evenings out</td></tr>
+        <tr><td><b>With whom</b></td><td>Wing or squad</td><td>Flatmates or alone</td><td>Friends, in person</td></tr>
+        <tr><td><b>Main barrier</b></td><td>Gate, cut-off, walk</td><td>Price and fees</td><td>Low need</td></tr>
+        <tr><td><b>Best Swiggy fit</b></td><td>Food with a campus layer; Instamart</td><td>99 Store, Toing, Swiggy One</td><td>Dineout, Scenes</td></tr>
+      </table></div>
+      <p class="note" style="margin-top:12px">${fmt("Rows are {hyp} and map to survey questions on residency, frequency and barriers.")}</p>
+    </div>
+  </div>`;
+}
+
+/* ---------- SWIGGY FIT ---------- */
+function buildFit() {
+  const pl = {hi: ["hi", "Strong base"], mid: ["mid", "Partial"], lo: ["lo", "Weak"]};
+  $("v-swiggy-fit").innerHTML = `
+  ${head("Swiggy · relevance", "Swiggy has every ingredient for a campus product except the campus", "Eleven existing capabilities, what each already does for students and what it lacks on a campus. The gap column is the specification for a campus layer.")}
+  ${deck("swiggy-fit")}
+  <div class="tw"><table><tr><th>Capability</th><th>What exists</th><th>Use on campus today</th><th>Gap on campus</th><th>Base to build on</th></tr>${CAP.map(c => `<tr><td><b>${c[0]}</b></td><td>${fmt(c[1])}</td><td>${c[2]}</td><td>${fmt(c[3])}</td><td><span class="pill ${pl[c[4]][0]}">${pl[c[4]][1]}</span></td></tr>`).join("")}</table></div>
+  <div class="grid g2">
+    <div class="panel"><div class="sec-h" style="margin-bottom:10px"><h3>Who else serves campuses</h3></div>
+      <div class="tw"><table><tr><th>Player</th><th>What they do</th><th>Lesson</th></tr>${RIVALS.map(r => `<tr><td><b>${r[0]}</b></td><td>${fmt(r[1])}</td><td>${r[2]}</td></tr>`).join("")}</table></div></div>
+    <div class="panel hot"><h3>Why Swiggy should solve this</h3><ul class="tight" style="margin-top:8px">
+      <li>${fmt("It already verifies students and campuses at scale through Student Rewards and Streaks {src}[[sw_rewards_pr,sw_streaks]]. The identity layer exists.")}</li>
+      <li>${fmt("Food delivery is its profit engine, with record adjusted EBITDA of ₹341 Cr in Q2 FY27 {src}[[sw_q2]]. Batching several hostel orders into one trip improves the same per-order economics.")}</li>
+      <li>${fmt("Swiggy's stated growth bet in food is affordability {src}[[sw_cmd]]. Students are the affordability customer, and pooling is a way to serve small tickets without funding them.")}</li>
+      <li>${fmt("Students become working professionals in new cities. A student who used Swiggy for four years is the cheapest Swiggy One member to acquire {jdg}.")}</li>
+      <li>${fmt("Rivals have not built this. A discount can be matched in a week; a verified rule set for 4,800 campuses cannot {jdg}.")}</li>
+    </ul></div>
+  </div>`;
+}
+
+/* ---------- NEEDS ---------- */
+function drawNeeds() {
+  const r = rank();
+  $("nlist").innerHTML = r.map((n, i) => `<div class="need${i < 3 ? " top" : ""}"><div class="rk">${i + 1}</div><div style="display:grid;gap:8px;min-width:0">
+    <h3>${n.n}</h3><p>${n.d}</p>
+    <div class="score"><span>${n.sc.toFixed(0)}/100</span><div class="b"><i style="width:${n.sc}%"></i></div><div class="mini">${n.s.map((v, j) => `<span data-tip="${NDIM[j][0]}: ${v} of 5">${NDIM[j][0].split(" ")[0]} ${v}</span>`).join("")}</div></div>
+    <dl class="kv"><dt>Evidence</dt><dd>${fmt(n.ev)}</dd><dt>Campus types</dt><dd>${n.a.map(k => `<span class="pill">${AN[k].n}</span>`).join(" ")}</dd><dt>Swiggy has</dt><dd>${n.cap}</dd><dt>Gap</dt><dd>${n.gap}</dd><dt>Idea bank</dt><dd><b>${n.idea}</b></dd></dl></div></div>`).join("");
+  drawTop3();
+}
+function buildNeeds() {
+  $("v-needs").innerHTML = `
+  ${head("Unmet needs", "The ten campus needs Swiggy's generic experience does not meet", "Each need is scored 1 to 5 on six criteria taken from the idea bank's scoring list. Move the weights to see whether the order holds. Scores are our judgement {jdg}; evidence for each is cited.")}
+  ${deck("needs")}
+  <div class="panel"><div class="grid g2"><div id="wsl"></div><div><p class="note">Need strength: how much it hurts. Frequency: how often it occurs. Evidence: how well public sources support it. Swiggy fit: how much existing capability applies. Ease to pilot: effort for a one-campus test. Revenue potential: orders or margin unlocked.</p><p class="note good" style="margin-top:10px">With default weights the top of the list is delivery mechanics. That supports the idea bank's choice of Campus Clock as the backbone.</p></div></div></div>
+  <div class="grid" id="nlist"></div>
+  <div class="panel hot"><div class="sec-h" style="margin-bottom:10px"><h3>Three priority opportunities for the prototype</h3></div>
+    <div class="grid g3">
+      <div class="camp"><b>1. Campus Clock</b>A rule profile for each campus and hostel: gate and rider timings, pickup points, a last-call alert 30 minutes before cut-off, and a checkout that refuses orders that cannot be delivered.<br><span class="eyebrow">Answers needs: last 300 metres, after-mess gap, irregular clock</span></div>
+      <div class="camp"><b>2. Hostel Drop</b>Timed slots that pool 3 to 5 orders from one hostel into one rider trip, with a shared cart and split, extended to scheduled batch runs for outskirts campuses.<br><span class="eyebrow">Answers needs: small tickets, supply deserts, squad ordering</span></div>
+      <div class="camp"><b>3. One student-facing hook</b>Fuel Mode has the strongest evidence in Swiggy's own data. Occasion Mode and Flex Pass are the alternatives. Let the survey pick.<br><span class="eyebrow">Answers needs: nutrition, events, lifecycle</span></div>
+    </div>
+    <p class="note" style="margin-top:12px">Campus Pulse (verified rules through polls and the hostel office) is how Campus Clock gets its data, so it is part of opportunity 1 rather than a separate product.</p>
+  </div>`;
+  $("wsl").innerHTML = NDIM.map((d, i) => `<div class="sl"><label for="w${i}">${d[0]}</label><input type="range" id="w${i}" min="0" max="40" step="5" value="${d[1]}"><output id="wo${i}">${d[1]}</output></div>`).join("");
+  $("wsl").addEventListener("input", e => { const i = +e.target.id.slice(1); W[i] = +e.target.value; $("wo" + i).textContent = W[i]; drawNeeds(); });
+  drawNeeds();
+}
+
+/* ---------- NUMBERS ---------- */
+function drawNum() {
+  const m = model(A), mx = Math.max(...m.seg.map(s => s.gov)) || 1, cols = ["var(--s1)", "var(--s2)", "var(--s3)"];
+  $("k-pool").innerHTML = inr(m.pool);
+  $("nout").innerHTML = `
+    <div class="grid g3">
+      <div class="kpi"><span class="eyebrow">Students in reach</span><div class="v num">${(m.reach / 100).toFixed(2)}<small>crore</small></div><div class="l">Regular students where delivery can reach</div></div>
+      <div class="kpi dark"><span class="eyebrow">Student food-delivery pool</span><div class="v num">${inr(m.pool)}</div><div class="l">A year, all platforms; Swiggy's share ${inr(m.swiggy)}</div></div>
+      <div class="kpi"><span class="eyebrow">Campus layer prize</span><div class="v num">${inr(m.prize)}</div><div class="l">Swiggy's share of hosteller orders now lost to gates, cut-offs and distance</div></div>
+    </div>
+    <div class="panel"><h3 style="margin-bottom:12px">Yearly order value by where the student lives</h3>
+      <div class="bars">${m.seg.map((s, i) => `<div class="br" data-tip="${s.n}: ${s.st.toFixed(1)} lakh students, ${s.active.toFixed(1)} lakh order in a month, ${s.orders.toFixed(0)} lakh orders a month"><div>${s.n}<small>${s.st.toFixed(1)} lakh students · ${s.orders.toFixed(0)} lakh orders a month</small></div><div class="trk"><i style="width:${Math.max(.6, s.gov / mx * 100)}%;background:${cols[i]}"></i></div><div class="val">${inr(s.gov)}</div></div>`).join("")}</div>
+      <div class="tw" style="margin-top:14px"><table><tr><th>Segment</th><th>Students (lakh)</th><th>Ordering in a month (lakh)</th><th>Orders a month (lakh)</th><th>Order value a year</th></tr>${m.seg.map(s => `<tr><td>${s.n}</td><td class="n">${s.st.toFixed(1)}</td><td class="n">${s.active.toFixed(1)}</td><td class="n">${s.orders.toFixed(0)}</td><td class="n">${inr(s.gov)}</td></tr>`).join("")}</table></div>
+    </div>`;
+}
+function buildNum() {
+  $("v-numbers").innerHTML = `
+  ${head("Numbers", "Sizing the student base, with every assumption on a slider", "A bottom-up estimate: students in reach, split by where they live, times how many order, how often and for how much. Only the first two inputs and the order value rest on published figures. The rest are placeholders for the campus survey {hyp}.")}
+  ${deck("numbers")}
+  <div id="nout" class="grid"></div>
+  <div class="panel"><div class="sec-h" style="margin-bottom:8px"><h3>Assumptions</h3></div><div id="nsl"></div>
+    <p class="note warn" style="margin-top:12px">${fmt("For scale: Swiggy's food delivery GOV was ₹10,054 Cr in the September 2026 quarter {src}[[sw_q2]], about ₹40,000 Cr a year {der}. Check that the pool above stays a believable fraction of the whole market before quoting it.")}</p></div>`;
+  $("nsl").innerHTML = SIZING.map(r => `<div class="sl"><label for="a-${r[0]}">${r[1]}<br><small style="color:var(--muted)">${fmt(r[7])}</small></label><input type="range" id="a-${r[0]}" min="${r[3]}" max="${r[4]}" step="${r[6]}" value="${r[5]}"><output id="o-${r[0]}"></output></div>`).join("");
+  const lab = r => (r[2] === "₹" ? "₹" + A[r[0]] : A[r[0]] + (r[2] ? " " + r[2] : ""));
+  SIZING.forEach(r => { $("o-" + r[0]).textContent = lab(r); });
+  $("nsl").addEventListener("input", e => { const k = e.target.id.slice(2); A[k] = +e.target.value; const r = SIZING.find(x => x[0] === k); $("o-" + k).textContent = lab(r); drawNum(); });
+  drawNum();
+}
+
+/* ---------- EVIDENCE ---------- */
+function buildEv() {
+  $("v-evidence").innerHTML = `
+  ${head("Evidence", "Sources, tags and the research still to do", "Tier 1: government, regulator, company release or peer-reviewed study. Tier 2: established press or consulting report. Tier 3: listings, campus media and blogs. Company releases are Swiggy's own claims.")}
+  <div class="grid g2">
+    <div class="panel"><h3 style="margin-bottom:10px">How to read the tags</h3><div class="tw"><table>
+      <tr><td>${fmt("{src}")}</td><td>Stated in a numbered source</td></tr>
+      <tr><td>${fmt("{der}")}</td><td>Calculated by us from sourced figures; the method is stated next to it</td></tr>
+      <tr><td>${fmt("{jdg}")}</td><td>Our interpretation of the evidence</td></tr>
+      <tr><td>${fmt("{hyp}")}</td><td>A hypothesis the campus survey or observation should test</td></tr>
+      <tr><td>${fmt("{unv}")}</td><td>Stated from general knowledge or a weak source; check before quoting</td></tr>
+    </table></div>
+    <p class="note warn" style="margin-top:12px">Dated inputs: the migrant, urban and hostel shares are from a 2018-19 industry study; college size is from 2017-18; rural share from 2020-21. No newer public figures were found.</p>
+    <p class="note" style="margin-top:10px">Not found in any source: the share of students living in hostels by campus type, a national figure for student order frequency, or any count of campuses that restrict rider entry. These are the gaps primary research should fill.</p></div>
+    <div class="panel"><h3 style="margin-bottom:10px">What our own research must settle</h3><div class="tw"><table><tr><th>Question</th><th>Feeds</th></tr>${TODO.map(t => `<tr><td>${t[0]}</td><td>${t[1]}</td></tr>`).join("")}</table></div></div>
+  </div>
+  <div class="panel"><h3 style="margin-bottom:10px">Source register</h3><ol id="reg">${SRC.map(s => `<li id="src-${s[0]}">${s[2] ? `<a href="${s[2]}" target="_blank" rel="noopener">${s[1]}</a>` : s[1]} <span class="t">· ${s[3] ? "Tier " + s[3] : "primary, pending"}</span></li>`).join("")}</ol></div>`;
+}
+
+/* ---------- boot ---------- */
+buildAnswer(); buildIndia(); buildCity(); buildArch(); buildLife(); buildBeh(); buildFit(); buildNeeds(); buildNum(); buildEv();
+const TABS = ["answer", "india", "city", "archetypes", "lifecycle", "behaviour", "swiggy-fit", "needs", "numbers", "evidence"];
+let pendingSrc = null;
+function show(t) {
+  if (!TABS.includes(t)) t = "answer";
+  TABS.forEach(x => { $("v-" + x).hidden = x !== t; });
+  document.querySelectorAll(".tabs a").forEach(a => { if (a.dataset.tab === t) { a.setAttribute("aria-current", "page"); a.scrollIntoView({block: "nearest", inline: "nearest"}); } else a.removeAttribute("aria-current"); });
+  if (pendingSrc && t === "evidence") { const li = $("src-" + pendingSrc); pendingSrc = null; if (li) { li.scrollIntoView({block: "center"}); li.style.background = "color-mix(in srgb,var(--accent) 22%,transparent)"; setTimeout(() => { li.style.background = ""; }, 2400); } }
+  else window.scrollTo({top: 0});
+}
+window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+document.addEventListener("click", e => {
+  const c = e.target.closest("a.cite"); if (c) { pendingSrc = c.dataset.src; if (location.hash === "#evidence") { e.preventDefault(); show("evidence"); } return; }
+  const b = e.target.closest("[data-copybtn]"); if (b) { const txt = b.parentElement.querySelector("[data-copy]").textContent; const done = () => { b.textContent = "Copied"; setTimeout(() => { b.textContent = "Copy line"; }, 1500); };
+    try { navigator.clipboard.writeText(txt).then(done, () => { b.textContent = "Select and copy"; }); } catch (err) { b.textContent = "Select and copy"; } }
+});
+const tip = $("tip");
+document.addEventListener("pointermove", e => { const t = e.target.closest("[data-tip]"); if (!t) { tip.style.opacity = 0; return; } tip.textContent = t.dataset.tip; tip.style.opacity = 1; const w = tip.offsetWidth; tip.style.left = Math.min(window.innerWidth - w - 8, Math.max(8, e.clientX + 12)) + "px"; tip.style.top = (e.clientY + 16) + "px"; });
+show(location.hash.slice(1));
+}
+</script>
+</body>
+</html>
